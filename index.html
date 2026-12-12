@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" id="meta-theme-color" content="#0b1017" />
+  <title>Home Dashboard — Time, Weather &amp; Prayer Times</title>
+  <style>
+    /* ── THEME TOKENS (DEFAULT: MIDNIGHT GOLD) ───────────────────── */
+    :root,
+    [data-theme="midnight"] {
+      --page-bg:
+        radial-gradient(ellipse 80% 70% at 15% 10%, rgba(33, 68, 108, 0.34), transparent 60%),
+        radial-gradient(ellipse 60% 60% at 88% 85%, rgba(168, 118, 36, 0.14), transparent 60%),
+        linear-gradient(160deg, #090d14 0%, #0f1622 100%);
+      --card: rgba(20, 29, 43, 0.78);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-width: 1px;
+      --card-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+      --card-blur: 18px;
+      --card-highlight: rgba(240, 185, 86, 0.13);
+      --surface-subtle: rgba(255, 255, 255, 0.03);
+      --surface-row: rgba(255, 255, 255, 0.025);
+      --surface-control: rgba(255, 255, 255, 0.05);
+      --surface-control-hover: rgba(255, 255, 255, 0.12);
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-control: rgba(255, 255, 255, 0.12);
+      --accent: #f0b956;
+      --accent-fg: #161107;
+      --accent-soft: rgba(240, 185, 86, 0.12);
+      --accent-border: rgba(240, 185, 86, 0.36);
+      --accent-green: #4ad295;
+      --banner-bg: linear-gradient(135deg, rgba(240, 185, 86, 0.16) 0%, rgba(240, 185, 86, 0.05) 100%);
+      --banner-border: rgba(240, 185, 86, 0.34);
+      --banner-fg: #f4f7fb;
+      --banner-sub: #98a8be;
+      --banner-label: #f0b956;
+      --banner-soon-bg: linear-gradient(135deg, rgba(74, 210, 149, 0.18) 0%, rgba(74, 210, 149, 0.05) 100%);
+      --banner-soon-border: rgba(74, 210, 149, 0.45);
+      --banner-soon-label: #4ad295;
+      --text-primary: #f4f7fb;
+      --text-strong: #dbe5f2;
+      --text-secondary: #98a8be;
+      --text-muted: #5d6e85;
+      --precip-color: #6bb5ff;
+      --danger: #f07178;
+      --dot-glow: 0 0 8px currentColor;
+      --modal-backdrop: rgba(4, 7, 12, 0.74);
+      --modal-bg: #131c2b;
+      --monthly-bg: #101826;
+      --monthly-scroll-bg: rgba(8, 12, 19, 0.55);
+      --monthly-head-bg: #141f31;
+      --radius: 22px;
+      --radius-sm: 13px;
+      --gap: clamp(14px, 1.8vw, 24px);
+      /* Weather SVG tokens */
+      --wx-sun: #f7c948;
+      --wx-moon: #e6c873;
+      --wx-cloud: #cfd9e6;
+      --wx-cloud-stroke: none;
+      --wx-cloud-dark: #9fb2c8;
+      --wx-rain: #64b5f6;
+      --wx-snow: #e6f2ff;
+      --wx-bolt: #f7c948;
+    }
+
+    /* ── THEME: E-PAPER / E-INK (LIGHT PAPER) ────────────────────── */
+    [data-theme="epaper"] {
+      --page-bg: #e9e6dc;
+      --card: #f5f3ec;
+      --card-border: #201f1c;
+      --card-border-width: 1.5px;
+      --card-shadow: none;
+      --card-blur: 0px;
+      --card-highlight: #e3dfd2;
+      --surface-subtle: #edeae0;
+      --surface-row: transparent;
+      --surface-control: #ebe8de;
+      --surface-control-hover: #dcd8cb;
+      --border-subtle: rgba(24, 24, 21, 0.22);
+      --border-control: rgba(24, 24, 21, 0.38);
+      --accent: #141412;
+      --accent-fg: #f5f3ec;
+      --accent-soft: #e6e2d6;
+      --accent-border: #201f1c;
+      --accent-green: #141412;
+      --banner-bg: #161614;
+      --banner-border: #161614;
+      --banner-fg: #f5f3ec;
+      --banner-sub: #c6c3b9;
+      --banner-label: #e3dfd2;
+      --banner-soon-bg: #161614;
+      --banner-soon-border: #161614;
+      --banner-soon-label: #f5f3ec;
+      --text-primary: #11110f;
+      --text-strong: #1c1c19;
+      --text-secondary: #43423d;
+      --text-muted: #696760;
+      --precip-color: #141412;
+      --danger: #141412;
+      --dot-glow: none;
+      --modal-backdrop: rgba(24, 24, 21, 0.55);
+      --modal-bg: #f5f3ec;
+      --monthly-bg: #f5f3ec;
+      --monthly-scroll-bg: #faf8f2;
+      --monthly-head-bg: #e7e3d7;
+      --radius: 10px;
+      --radius-sm: 7px;
+      /* Crisp monochrome ink icons */
+      --wx-sun: #181816;
+      --wx-moon: #181816;
+      --wx-cloud: #f5f3ec;
+      --wx-cloud-stroke: #181816;
+      --wx-cloud-dark: #4b4a45;
+      --wx-rain: #181816;
+      --wx-snow: #181816;
+      --wx-bolt: #181816;
+    }
+
+    /* ── THEME: E-INK DARK (MATTE INVERTED) ──────────────────────── */
+    [data-theme="eink-dark"] {
+      --page-bg: #0c0c0b;
+      --card: #141413;
+      --card-border: rgba(240, 238, 230, 0.34);
+      --card-border-width: 1.5px;
+      --card-shadow: none;
+      --card-blur: 0px;
+      --card-highlight: #222220;
+      --surface-subtle: #1b1b19;
+      --surface-row: transparent;
+      --surface-control: #1e1e1c;
+      --surface-control-hover: #2c2c29;
+      --border-subtle: rgba(240, 238, 230, 0.18);
+      --border-control: rgba(240, 238, 230, 0.34);
+      --accent: #f0eee6;
+      --accent-fg: #0c0c0b;
+      --accent-soft: #222220;
+      --accent-border: rgba(240, 238, 230, 0.55);
+      --accent-green: #f0eee6;
+      --banner-bg: #f0eee6;
+      --banner-border: #f0eee6;
+      --banner-fg: #0e0e0d;
+      --banner-sub: #3b3a36;
+      --banner-label: #1c1c1a;
+      --banner-soon-bg: #f0eee6;
+      --banner-soon-border: #f0eee6;
+      --banner-soon-label: #0e0e0d;
+      --text-primary: #f2f0e8;
+      --text-strong: #dedcd3;
+      --text-secondary: #a8a69d;
+      --text-muted: #76746c;
+      --precip-color: #f0eee6;
+      --danger: #f0eee6;
+      --dot-glow: none;
+      --modal-backdrop: rgba(0, 0, 0, 0.8);
+      --modal-bg: #141413;
+      --monthly-bg: #141413;
+      --monthly-scroll-bg: #0e0e0d;
+      --monthly-head-bg: #1e1e1c;
+      --radius: 10px;
+      --radius-sm: 7px;
+      /* Crisp inverted monochrome ink icons */
+      --wx-sun: #f0eee6;
+      --wx-moon: #f0eee6;
+      --wx-cloud: #141413;
+      --wx-cloud-stroke: #f0eee6;
+      --wx-cloud-dark: #b9b7ae;
+      --wx-rain: #f0eee6;
+      --wx-snow: #f0eee6;
+      --wx-bolt: #f0eee6;
+    }
+
+    /* ── THEME: WARM DAYLIGHT (LIGHT) ────────────────────────────── */
+    [data-theme="daylight"] {
+      --page-bg: linear-gradient(155deg, #e8eef5 0%, #f5f2eb 100%);
+      --card: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(20, 36, 58, 0.1);
+      --card-border-width: 1px;
+      --card-shadow: 0 12px 30px rgba(24, 39, 64, 0.08);
+      --card-blur: 14px;
+      --card-highlight: rgba(198, 126, 18, 0.11);
+      --surface-subtle: rgba(20, 36, 58, 0.035);
+      --surface-row: rgba(20, 36, 58, 0.025);
+      --surface-control: rgba(20, 36, 58, 0.05);
+      --surface-control-hover: rgba(20, 36, 58, 0.11);
+      --border-subtle: rgba(20, 36, 58, 0.09);
+      --border-control: rgba(20, 36, 58, 0.16);
+      --accent: #be760e;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(190, 118, 14, 0.1);
+      --accent-border: rgba(190, 118, 14, 0.34);
+      --accent-green: #148556;
+      --banner-bg: linear-gradient(135deg, rgba(190, 118, 14, 0.13) 0%, rgba(190, 118, 14, 0.04) 100%);
+      --banner-border: rgba(190, 118, 14, 0.32);
+      --banner-fg: #142033;
+      --banner-sub: #4b5d76;
+      --banner-label: #a56408;
+      --banner-soon-bg: linear-gradient(135deg, rgba(20, 133, 86, 0.14) 0%, rgba(20, 133, 86, 0.04) 100%);
+      --banner-soon-border: rgba(20, 133, 86, 0.38);
+      --banner-soon-label: #12784d;
+      --text-primary: #142033;
+      --text-strong: #23334b;
+      --text-secondary: #4e617a;
+      --text-muted: #78899f;
+      --precip-color: #1971c2;
+      --danger: #d63c47;
+      --dot-glow: none;
+      --modal-backdrop: rgba(15, 25, 40, 0.45);
+      --modal-bg: #ffffff;
+      --monthly-bg: #ffffff;
+      --monthly-scroll-bg: #f8fafc;
+      --monthly-head-bg: #eef2f7;
+      --radius: 22px;
+      --radius-sm: 13px;
+      /* High-contrast daylight weather icons */
+      --wx-sun: #e89f18;
+      --wx-moon: #b5841d;
+      --wx-cloud: #dbe4ef;
+      --wx-cloud-stroke: #7a8fa8;
+      --wx-cloud-dark: #8ca0b8;
+      --wx-rain: #1e7ae0;
+      --wx-snow: #4b8fe2;
+      --wx-bolt: #d98200;
+    }
+
+    /* ── THEME: EMERALD MASJID ───────────────────────────────────── */
+    [data-theme="emerald"] {
+      --page-bg:
+        radial-gradient(ellipse 75% 65% at 18% 12%, rgba(28, 110, 84, 0.34), transparent 60%),
+        radial-gradient(ellipse 60% 60% at 88% 85%, rgba(196, 152, 66, 0.16), transparent 60%),
+        linear-gradient(160deg, #061410 0%, #0b221b 100%);
+      --card: rgba(13, 38, 31, 0.8);
+      --card-border: rgba(229, 190, 103, 0.15);
+      --card-border-width: 1px;
+      --card-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+      --card-blur: 18px;
+      --card-highlight: rgba(229, 190, 103, 0.14);
+      --surface-subtle: rgba(255, 255, 255, 0.035);
+      --surface-row: rgba(255, 255, 255, 0.025);
+      --surface-control: rgba(255, 255, 255, 0.05);
+      --surface-control-hover: rgba(255, 255, 255, 0.12);
+      --border-subtle: rgba(229, 190, 103, 0.12);
+      --border-control: rgba(229, 190, 103, 0.2);
+      --accent: #e5be67;
+      --accent-fg: #0b1c16;
+      --accent-soft: rgba(229, 190, 103, 0.12);
+      --accent-border: rgba(229, 190, 103, 0.38);
+      --accent-green: #58dfa3;
+      --banner-bg: linear-gradient(135deg, rgba(229, 190, 103, 0.18) 0%, rgba(229, 190, 103, 0.05) 100%);
+      --banner-border: rgba(229, 190, 103, 0.4);
+      --banner-fg: #f4f8f6;
+      --banner-sub: #a3c2b7;
+      --banner-label: #e5be67;
+      --banner-soon-bg: linear-gradient(135deg, rgba(88, 223, 163, 0.18) 0%, rgba(88, 223, 163, 0.05) 100%);
+      --banner-soon-border: rgba(88, 223, 163, 0.45);
+      --banner-soon-label: #58dfa3;
+      --text-primary: #f2f7f5;
+      --text-strong: #d8eae3;
+      --text-secondary: #98b9ae;
+      --text-muted: #5d7e73;
+      --precip-color: #77c6ff;
+      --danger: #f07178;
+      --dot-glow: 0 0 8px currentColor;
+      --modal-backdrop: rgba(3, 12, 9, 0.76);
+      --modal-bg: #0d251e;
+      --monthly-bg: #0b201a;
+      --monthly-scroll-bg: rgba(5, 16, 13, 0.6);
+      --monthly-head-bg: #112d25;
+      --radius: 22px;
+      --radius-sm: 13px;
+      --wx-sun: #f5ca5c;
+      --wx-moon: #e5be67;
+      --wx-cloud: #d0e1db;
+      --wx-cloud-stroke: none;
+      --wx-cloud-dark: #97b5ab;
+      --wx-rain: #6ec2ff;
+      --wx-snow: #e8f6f2;
+      --wx-bolt: #f5ca5c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--page-bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    [data-theme="epaper"] body,
+    [data-theme="eink-dark"] body {
+      letter-spacing: 0.005em;
+    }
+
+    /* Night dim overlay */
+    #dim-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.2s ease;
+      z-index: 40;
+    }
+    body.night-dimmed #dim-overlay {
+      opacity: 0.52;
+    }
+    [data-theme="epaper"] body.night-dimmed #dim-overlay,
+    [data-theme="daylight"] body.night-dimmed #dim-overlay {
+      opacity: 0.68;
+    }
+
+    /* Subtle theme toast */
+    .theme-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 8px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+    }
+    .theme-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Main grid: optimized for Tab S6 Lite 5:3 landscape (2000x1200) */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1.22fr 0.96fr;
+      gap: var(--gap);
+      width: 100vw;
+      height: 100vh;
+      padding: clamp(16px, 2.2vw, 30px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .left-col {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: var(--gap);
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: var(--card-border-width) solid var(--card-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(var(--card-blur));
+      -webkit-backdrop-filter: blur(var(--card-blur));
+      box-shadow: var(--card-shadow);
+    }
+
+    /* ── CLOCK & DATE CARD ───────────────────────────────────────── */
+    .clock-card {
+      padding: clamp(16px, 2.4vh, 32px) clamp(22px, 2.8vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .top-controls {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-control);
+      background: var(--surface-control);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .icon-btn:hover, .icon-btn:active {
+      background: var(--surface-control-hover);
+      color: var(--text-primary);
+      border-color: var(--accent-border);
+    }
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(10px, 1.3vw, 18px);
+      line-height: 0.96;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-hm {
+      font-size: clamp(3.8rem, min(10vw, 13.5vh), 8.4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+    }
+
+    .time-colon {
+      display: inline-block;
+      margin: 0 0.02em;
+      opacity: 0.85;
+    }
+
+    .time-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 4px;
+      padding-bottom: clamp(6px, 0.9vw, 12px);
+    }
+
+    .time-ampm {
+      font-size: clamp(1.4rem, 2.5vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .time-sec {
+      font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    body.hide-seconds .time-sec {
+      display: none;
+    }
+
+    .date-block {
+      margin-top: clamp(8px, 1.3vh, 18px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+    }
+
+    .date-gregorian {
+      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+      font-weight: 500;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+    }
+
+    .date-hijri {
+      font-size: clamp(0.95rem, 1.45vw, 1.2rem);
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .date-hijri:empty {
+      display: none;
+    }
+
+    /* ── WEATHER CARD ────────────────────────────────────────────── */
+    .weather-card {
+      padding: clamp(14px, 2vh, 24px) clamp(20px, 2.5vw, 32px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(8px, 1.2vh, 14px);
+      min-height: 0;
+    }
+
+    .weather-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-eyebrow {
+      font-size: clamp(0.75rem, 1.05vw, 0.88rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .weather-updated {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .weather-current {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 1.6vw, 22px);
+    }
+
+    .weather-icon-lg {
+      width: clamp(54px, min(7vw, 10vh), 86px);
+      height: clamp(54px, min(7vw, 10vh), 86px);
+      flex-shrink: 0;
+    }
+
+    .weather-temp-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .weather-temp {
+      font-size: clamp(2.5rem, min(5vw, 7.2vh), 4.2rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-desc {
+      font-size: clamp(0.95rem, 1.45vw, 1.22rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(88px, auto));
+      gap: clamp(6px, 0.8vh, 10px) clamp(14px, 1.8vw, 24px);
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-size: clamp(0.94rem, 1.38vw, 1.16rem);
+      font-weight: 600;
+      color: var(--text-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Next 6 Hours Strip */
+    .hourly-block {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.8vh, 8px);
+      padding-top: clamp(8px, 1.1vh, 12px);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sub-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--text-muted);
+    }
+
+    .hourly-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(6px, 0.8vw, 10px);
+    }
+
+    .hourly-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: clamp(6px, 0.9vh, 10px) 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(2px, 0.4vh, 5px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hourly-time {
+      font-size: clamp(0.72rem, 0.95vw, 0.84rem);
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .hourly-icon {
+      width: clamp(24px, min(2.8vw, 4vh), 34px);
+      height: clamp(24px, min(2.8vw, 4vh), 34px);
+    }
+
+    .hourly-temp {
+      font-size: clamp(0.9rem, 1.25vw, 1.08rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hourly-precip {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .hourly-precip.likely {
+      color: var(--precip-color);
+      font-weight: 600;
+    }
+
+    .forecast-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(8px, 1vw, 14px);
+      padding-top: clamp(8px, 1.1vh, 12px);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .forecast-day {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: clamp(6px, 0.9vh, 11px) clamp(10px, 1.2vw, 14px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .forecast-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .forecast-name {
+      font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+      font-weight: 600;
+      color: var(--text-strong);
+    }
+
+    .forecast-rain {
+      font-size: 0.76rem;
+      color: var(--precip-color);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .forecast-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .forecast-icon {
+      width: clamp(28px, 3vw, 36px);
+      height: clamp(28px, 3vw, 36px);
+      flex-shrink: 0;
+    }
+
+    .forecast-temps {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .forecast-hi {
+      font-size: clamp(0.92rem, 1.25vw, 1.06rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .forecast-lo {
+      font-size: clamp(0.8rem, 1.05vw, 0.9rem);
+      color: var(--text-muted);
+    }
+
+    /* ── PRAYER CARD (RIGHT COLUMN) ──────────────────────────────── */
+    .prayer-card {
+      padding: clamp(18px, 2.2vw, 28px) clamp(20px, 2.4vw, 30px);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: clamp(12px, 1.5vh, 18px);
+    }
+
+    .prayer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prayer-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .pill-btn:hover, .pill-btn:active {
+      background: var(--card-highlight);
+      border-color: var(--accent);
+    }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-control);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      color: var(--accent-green);
+      background: var(--accent-green);
+      box-shadow: var(--dot-glow);
+    }
+    .status-dot.cached {
+      color: var(--accent);
+      background: var(--accent);
+    }
+    .status-dot.error {
+      color: var(--danger);
+      background: var(--danger);
+    }
+
+    /* Next Prayer Hero Banner */
+    .next-prayer-banner {
+      background: var(--banner-bg);
+      border: var(--card-border-width) solid var(--banner-border);
+      border-radius: var(--radius-sm);
+      padding: clamp(14px, 1.8vh, 20px) clamp(16px, 2vw, 22px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--banner-fg);
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .next-prayer-banner.iqamah-soon {
+      background: var(--banner-soon-bg);
+      border-color: var(--banner-soon-border);
+    }
+
+    .next-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .next-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--banner-label);
+    }
+    .next-prayer-banner.iqamah-soon .next-label {
+      color: var(--banner-soon-label);
+    }
+
+    .next-name {
+      font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--banner-fg);
+    }
+
+    .next-sub {
+      font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+      color: var(--banner-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .next-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .next-countdown {
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      font-weight: 700;
+      color: var(--banner-fg);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .next-countdown-sub {
+      font-size: 0.78rem;
+      color: var(--banner-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Prayer Table */
+    .prayer-table {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      justify-content: space-between;
+    }
+
+    .prayer-cols-head {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      padding: 0 14px 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--text-muted);
+    }
+    .prayer-cols-head span:nth-child(2),
+    .prayer-cols-head span:nth-child(3) {
+      text-align: right;
+    }
+
+    .prayer-rows {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: clamp(4px, 0.7vh, 8px);
+    }
+
+    .prayer-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      align-items: center;
+      padding: clamp(8px, 1.25vh, 14px) 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-row);
+      border: 1px solid transparent;
+      transition: background 0.25s, border-color 0.25s, opacity 0.25s;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prayer-row.passed {
+      opacity: 0.48;
+    }
+
+    .prayer-row.sunrise-row {
+      padding-top: clamp(5px, 0.75vh, 8px);
+      padding-bottom: clamp(5px, 0.75vh, 8px);
+      background: transparent;
+      border-top: 1px dashed var(--border-subtle);
+      border-bottom: 1px dashed var(--border-subtle);
+      border-radius: 0;
+      opacity: 0.72;
+    }
+
+    .prayer-row.active {
+      background: var(--card-highlight);
+      border-color: var(--accent-border);
+      opacity: 1;
+      box-shadow: inset 3.5px 0 0 var(--accent);
+    }
+
+    .prayer-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: clamp(1rem, 1.55vw, 1.3rem);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .prayer-row.sunrise-row .prayer-name-cell {
+      font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .prayer-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .prayer-adhan {
+      text-align: right;
+      font-size: clamp(0.98rem, 1.5vw, 1.25rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .prayer-row.sunrise-row .prayer-adhan {
+      font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+    }
+
+    .prayer-iqamah {
+      text-align: right;
+      font-size: clamp(1.06rem, 1.65vw, 1.38rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .prayer-row.active .prayer-iqamah {
+      color: var(--accent);
+    }
+
+    .prayer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    /* ── SETTINGS MODAL ──────────────────────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 470px;
+      background: var(--modal-bg);
+      border: var(--card-border-width) solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .field-row label {
+      font-size: 0.92rem;
+      color: var(--text-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .field-row small {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .modal input[type="text"],
+    .modal input[type="number"],
+    .modal select {
+      background: var(--surface-control);
+      border: 1px solid var(--border-control);
+      border-radius: 10px;
+      color: var(--text-primary);
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      width: 162px;
+    }
+
+    .modal select option {
+      background: var(--modal-bg);
+      color: var(--text-primary);
+    }
+
+    .modal input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-control);
+      background: var(--surface-control);
+      color: var(--text-primary);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    /* ── MONTHLY TIMETABLE MODAL ─────────────────────────────────── */
+    .monthly-modal {
+      width: min(940px, 96vw);
+      max-height: 90vh;
+      background: var(--monthly-bg);
+      border: var(--card-border-width) solid var(--card-border);
+      border-radius: var(--radius);
+      padding: clamp(16px, 2.2vw, 26px);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .monthly-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .monthly-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .monthly-nav h2 {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 700;
+      min-width: 175px;
+      text-align: center;
+    }
+
+    .monthly-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seg-switch {
+      display: inline-flex;
+      background: var(--surface-control);
+      border: 1px solid var(--border-control);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .month-pills {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .month-pill {
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 7px 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .month-pill small {
+      display: block;
+      font-size: 0.64rem;
+      opacity: 0.65;
+      font-weight: 500;
+    }
+    .month-pill.active {
+      background: var(--card-highlight);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .monthly-note-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+    .monthly-note-bar .warn {
+      color: var(--accent);
+    }
+
+    .monthly-scroll {
+      overflow-y: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--monthly-scroll-bg);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .monthly-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(0.84rem, 1.2vw, 0.96rem);
+    }
+
+    .monthly-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--monthly-head-bg);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 11px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-control);
+      z-index: 2;
+    }
+    .monthly-table thead th:first-child {
+      text-align: left;
+    }
+
+    .monthly-table tbody td {
+      padding: 9px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-strong);
+      white-space: nowrap;
+    }
+    .monthly-table tbody td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .monthly-table tbody td .dow {
+      display: inline-block;
+      width: 34px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 8px;
+      font-size: 0.8em;
+    }
+    .monthly-table tbody tr.is-friday td:first-child .dow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .monthly-table tbody tr.week-start td {
+      border-top: 1px solid var(--border-control);
+    }
+    .monthly-table tbody tr.is-today {
+      background: var(--card-highlight);
+    }
+    .monthly-table tbody tr.is-today td {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .monthly-table tbody tr.is-today td:first-child .dow {
+      color: var(--accent);
+    }
+
+    @media (max-width: 720px) {
+      .month-pills {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    /* ── PORTRAIT / NARROW SCREENS ───────────────────────────────── */
+    @media (max-aspect-ratio: 1/1), (max-width: 820px) {
+      html, body {
+        overflow-y: auto;
+      }
+      .dashboard {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+      }
+      .left-col {
+        grid-template-rows: auto auto;
+      }
+      .time-hm {
+        font-size: clamp(3.8rem, 17vw, 6.2rem);
+      }
+      .weather-current {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .weather-metrics {
+        width: 100%;
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hourly-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="dim-overlay"></div>
+  <div class="theme-toast" id="theme-toast" role="status" aria-live="polite"></div>
+
+  <main class="dashboard">
+    <!-- LEFT COLUMN: CLOCK + WEATHER -->
+    <div class="left-col">
+      <section class="card clock-card">
+        <div class="top-controls">
+          <button class="icon-btn" id="btn-theme" title="Switch theme" aria-label="Switch theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-refresh" title="Refresh data" aria-label="Refresh data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="time-row">
+          <div class="time-hm" id="clock-hm">12<span class="time-colon">:</span>00</div>
+          <div class="time-side">
+            <span class="time-ampm" id="clock-ampm">AM</span>
+            <span class="time-sec" id="clock-sec">00</span>
+          </div>
+        </div>
+
+        <div class="date-block">
+          <div class="date-gregorian" id="date-gregorian">Loading date…</div>
+          <div class="date-hijri" id="date-hijri"></div>
+        </div>
+      </section>
+
+      <section class="card weather-card">
+        <div class="weather-header">
+          <div class="section-eyebrow" id="weather-city-label">Weather · Calgary</div>
+          <div class="weather-updated" id="weather-updated">Updating…</div>
+        </div>
+
+        <div class="weather-current">
+          <div class="weather-main">
+            <div class="weather-icon-lg" id="weather-icon"></div>
+            <div class="weather-temp-wrap">
+              <div class="weather-temp" id="weather-temp">--°</div>
+              <div class="weather-desc" id="weather-desc">Fetching forecast…</div>
+            </div>
+          </div>
+
+          <div class="weather-metrics">
+            <div class="metric">
+              <span class="metric-label">Feels Like</span>
+              <span class="metric-value" id="metric-feels">--°</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">High / Low</span>
+              <span class="metric-value" id="metric-hilo">-- / --</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Wind</span>
+              <span class="metric-value" id="metric-wind">--</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Humidity</span>
+              <span class="metric-value" id="metric-humidity">--%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hourly-block">
+          <div class="sub-eyebrow">Next 6 Hours</div>
+          <div class="hourly-strip" id="hourly-strip">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="forecast-strip" id="forecast-strip">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: PRAYER TIMES (IQAMAH.CA) -->
+    <section class="card prayer-card">
+      <div class="prayer-header">
+        <div class="section-eyebrow">Prayer Timings</div>
+        <div class="prayer-header-right">
+          <button class="pill-btn" id="btn-monthly" title="Browse 12-month timetable">12-Month</button>
+          <div class="source-badge" id="iqamah-badge">
+            <span class="status-dot cached" id="iqamah-dot"></span>
+            <span id="iqamah-status">iqamah.ca</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-prayer-banner" id="next-banner">
+        <div class="next-left">
+          <div class="next-label" id="next-label">Next Prayer</div>
+          <div class="next-name" id="next-name">—</div>
+          <div class="next-sub" id="next-sub">Loading schedule…</div>
+        </div>
+        <div class="next-right">
+          <div class="next-countdown" id="next-countdown">--:--</div>
+          <div class="next-countdown-sub" id="next-countdown-sub">remaining</div>
+        </div>
+      </div>
+
+      <div class="prayer-table">
+        <div class="prayer-cols-head">
+          <span>Prayer</span>
+          <span>Adhan</span>
+          <span>Iqamah</span>
+        </div>
+
+        <div class="prayer-rows" id="prayer-rows">
+          <div class="prayer-row" data-prayer="fajr">
+            <div class="prayer-name-cell"><span>Fajr</span></div>
+            <div class="prayer-adhan" id="adhan-fajr">--:--</div>
+            <div class="prayer-iqamah" id="iqamah-fajr">--:--</div>
+          </div>
+
+          <div class="prayer-row sunrise-row" data-prayer="sunrise">
+            <div class="prayer-name-cell"><span>Sunrise</span></div>
+            <div class="prayer-adhan" id="adhan-sunrise">--:--</div>
+            <div class="prayer-iqamah">—</div>
+          </div>
+
+          <div class="prayer-row" data-prayer="zuhr">
+            <div class="prayer-name-cell"><span id="label-zuhr">Dhuhr</span></div>
+            <div class="prayer-adhan" id="adhan-zuhr">--:--</div>
+            <div class="prayer-iqamah" id="iqamah-zuhr">--:--</div>
+          </div>
+
+          <div class="prayer-row" data-prayer="asr">
+            <div class="prayer-name-cell"><span>Asr</span></div>
+            <div class="prayer-adhan" id="adhan-asr">--:--</div>
+            <div class="prayer-iqamah" id="iqamah-asr">--:--</div>
+          </div>
+
+          <div class="prayer-row" data-prayer="maghrib">
+            <div class="prayer-name-cell"><span>Maghrib</span></div>
+            <div class="prayer-adhan" id="adhan-maghrib">--:--</div>
+            <div class="prayer-iqamah" id="iqamah-maghrib">--:--</div>
+          </div>
+
+          <div class="prayer-row" data-prayer="isha">
+            <div class="prayer-name-cell"><span>Isha</span></div>
+            <div class="prayer-adhan" id="adhan-isha">--:--</div>
+            <div class="prayer-iqamah" id="iqamah-isha">--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prayer-footer">
+        <span id="prayer-footer-left">IISC Calgary Schedule</span>
+        <span id="wake-status">Screen Wake: Active</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal">
+      <h2>Dashboard Settings</h2>
+
+      <div class="field-row">
+        <label>Theme<small>Tap contrast icon on clock to cycle quickly</small></label>
+        <select id="set-theme">
+          <option value="midnight">Midnight Gold</option>
+          <option value="epaper">E-Paper (E-Ink)</option>
+          <option value="eink-dark">E-Ink Dark</option>
+          <option value="daylight">Warm Daylight</option>
+          <option value="emerald">Emerald Masjid</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label>City Label<small>Shown in Weather header</small></label>
+        <input type="text" id="set-city" />
+      </div>
+
+      <div class="field-row">
+        <label>Latitude / Longitude<small>Default: Calgary (51.0447, -114.0719)</small></label>
+        <div style="display:flex;gap:6px;">
+          <input type="number" step="0.0001" id="set-lat" style="width:74px;" />
+          <input type="number" step="0.0001" id="set-lon" style="width:74px;" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label>Temperature Unit</label>
+        <select id="set-unit">
+          <option value="C">Celsius (°C)</option>
+          <option value="F">Fahrenheit (°F)</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label>Show Seconds</label>
+        <input type="checkbox" id="set-seconds" />
+      </div>
+
+      <div class="field-row">
+        <label>Lock Calgary Time (UTC-6)<small>Fixes old Android tzdata for Alberta no-DST</small></label>
+        <input type="checkbox" id="set-calgary-tz" />
+      </div>
+
+      <div class="field-row">
+        <label>Hijri Date Offset<small>Adjust if moon sighting differs</small></label>
+        <select id="set-hijri-offset">
+          <option value="-2">-2 days</option>
+          <option value="-1">-1 day</option>
+          <option value="0">0 days (default)</option>
+          <option value="1">+1 day</option>
+          <option value="2">+2 days</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label>Auto Night Dimming<small>Dims screen 11:00 PM – 5:30 AM</small></label>
+        <input type="checkbox" id="set-night-dim" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" id="btn-close-settings">Cancel</button>
+        <button class="btn primary" id="btn-save-settings">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-MONTH TIMETABLE MODAL -->
+  <div class="modal-backdrop" id="monthly-modal">
+    <div class="monthly-modal">
+      <div class="monthly-top">
+        <div class="monthly-nav">
+          <button class="icon-btn" id="btn-month-prev" aria-label="Previous month">&#8592;</button>
+          <h2 id="monthly-heading">Month Year</h2>
+          <button class="icon-btn" id="btn-month-next" aria-label="Next month">&#8594;</button>
+        </div>
+
+        <div class="monthly-controls">
+          <div class="seg-switch" role="group" aria-label="Schedule type">
+            <button class="seg-btn active" id="seg-iqamah" data-mode="iqamah">Iqamah</button>
+            <button class="seg-btn" id="seg-adhan" data-mode="adhan">Adhan</button>
+          </div>
+          <button class="icon-btn" id="btn-close-monthly" aria-label="Close timetable">&#10005;</button>
+        </div>
+      </div>
+
+      <div class="month-pills" id="month-pills"></div>
+
+      <div class="monthly-note-bar">
+        <span id="monthly-coverage">Loaded from iqamah.ca</span>
+        <span id="monthly-mode-note"></span>
+      </div>
+
+      <div class="monthly-scroll" id="monthly-scroll">
+        <table class="monthly-table">
+          <thead id="monthly-thead"></thead>
+          <tbody id="monthly-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ── CONFIGURATION & PERSISTENCE ─────────────────────────────── */
+      const STORAGE_KEY_SETTINGS = "home_dash_settings_v1";
+      const STORAGE_KEY_SALAH = "home_dash_salah_cache_v1";
+      const STORAGE_KEY_IQAMAH = "home_dash_iqamah_cache_v1";
+      const STORAGE_KEY_WEATHER = "home_dash_weather_cache_v1";
+      const CALGARY_UTC_OFFSET_MIN = -360; // Alberta permanent UTC-6
+
+      const THEMES = [
+        { id: "midnight",  label: "Midnight Gold",   metaColor: "#0b1017" },
+        { id: "epaper",    label: "E-Paper (E-Ink)", metaColor: "#e9e6dc" },
+        { id: "eink-dark", label: "E-Ink Dark",      metaColor: "#0c0c0b" },
+        { id: "daylight",  label: "Warm Daylight",   metaColor: "#e8eef5" },
+        { id: "emerald",   label: "Emerald Masjid",  metaColor: "#061410" },
+      ];
+
+      const DEFAULT_SETTINGS = {
+        theme: "midnight",
+        city: "Calgary",
+        lat: 51.0447,
+        lon: -114.0719,
+        unit: "C",
+        showSeconds: true,
+        calgaryTzLock: true,
+        hijriOffset: 0,
+        nightDim: true,
+      };
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+          return raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+        } catch {
+          return { ...DEFAULT_SETTINGS };
+        }
+      }
+
+      let settings = loadSettings();
+      let salahSchedule = loadJsonCache(STORAGE_KEY_SALAH);
+      let iqamahSchedule = loadJsonCache(STORAGE_KEY_IQAMAH);
+      let iqamahLive = false;
+      let wakeLockSentinel = null;
+
+      function loadJsonCache(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function saveJsonCache(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+
+      /* ── TIME HELPERS ────────────────────────────────────────────── */
+      function getNow() {
+        const d = new Date();
+        if (!settings.calgaryTzLock) return d;
+        return new Date(d.getTime() + (d.getTimezoneOffset() + CALGARY_UTC_OFFSET_MIN) * 60000);
+      }
+
+      function toIsoDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function addDays(d, days) {
+        const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
+        return next;
+      }
+
+      function formatHijri(now) {
+        try {
+          const shifted = new Date(now.getFullYear(), now.getMonth(), now.getDate() + Number(settings.hijriOffset || 0));
+          const fmt = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          });
+          const out = fmt.format(shifted);
+          // Guard against old WebViews that fall back silently to Gregorian
+          if (String(shifted.getFullYear()) && out.includes(String(shifted.getFullYear()))) {
+            return "";
+          }
+          return out.replace(/\s*AH$/i, "") + " AH";
+        } catch {
+          return "";
+        }
+      }
+
+      /* ── CLOCK & NIGHT DIMMING ───────────────────────────────────── */
+      let lastRenderedDateKey = "";
+
+      function updateClock() {
+        const now = getNow();
+        let h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+        const ampm = h >= 12 ? "PM" : "AM";
+        const h12 = h % 12 || 12;
+
+        document.getElementById("clock-hm").innerHTML =
+          `${h12}<span class="time-colon">:</span>${String(m).padStart(2, "0")}`;
+        document.getElementById("clock-ampm").textContent = ampm;
+        document.getElementById("clock-sec").textContent = String(s).padStart(2, "0");
+
+        const dateKey = toIsoDate(now);
+        if (dateKey !== lastRenderedDateKey) {
+          lastRenderedDateKey = dateKey;
+          document.getElementById("date-gregorian").textContent = now.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          });
+          document.getElementById("date-hijri").textContent = formatHijri(now);
+          document.getElementById("label-zuhr").textContent = now.getDay() === 5 ? "Jumu‘ah / Dhuhr" : "Dhuhr";
+        }
+
+        // Night dim check (23:00 -> 05:30)
+        const minsOfDay = h * 60 + m;
+        const shouldDim = settings.nightDim && (minsOfDay >= 23 * 60 || minsOfDay < 5 * 60 + 30);
+        document.body.classList.toggle("night-dimmed", shouldDim);
+
+        // Refresh countdown every second
+        updatePrayerDisplay(now);
+
+        // Drift-free alignment to next whole second
+        setTimeout(updateClock, 1000 - (Date.now() % 1000));
+      }
+
+      /* ── IQAMAH.CA SCHEDULE LOADING & RESOLUTION ─────────────────── */
+      function resolveIqamahTime(iqamahValue, adhanValue) {
+        const iq = String(iqamahValue == null ? "" : iqamahValue).trim();
+        if (!iq) return "—";
+        if (!iq.includes("+")) return iq;
+
+        const offMatch = /\+\s*(\d+)/.exec(iq);
+        const offset = offMatch ? parseInt(offMatch[1], 10) : 0;
+
+        const t = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(String(adhanValue || ""));
+        if (!t) return iq;
+
+        let h = parseInt(t[1], 10) % 12;
+        if (/PM/i.test(t[3])) h += 12;
+
+        const total = (h * 60 + parseInt(t[2], 10) + offset + 1440) % 1440;
+        const hh = Math.floor(total / 60);
+        const mm = total % 60;
+        const suffix = hh >= 12 ? "PM" : "AM";
+        const h12 = hh % 12 || 12;
+        return `${h12}:${String(mm).padStart(2, "0")} ${suffix}`;
+      }
+
+      function parseClockOnDate(timeStr, baseDate) {
+        const m = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(String(timeStr || ""));
+        if (!m) return null;
+        let h = parseInt(m[1], 10) % 12;
+        if (/PM/i.test(m[3])) h += 12;
+        return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), h, parseInt(m[2], 10), 0, 0);
+      }
+
+      function formatCountdown(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, "0")}m`;
+        if (mins > 0) return `${mins}m ${String(secs).padStart(2, "0")}s`;
+        return `${secs}s`;
+      }
+
+      function setIqamahStatus(state, text) {
+        const dot = document.getElementById("iqamah-dot");
+        dot.className = "status-dot" + (state === "live" ? "" : ` ${state}`);
+        document.getElementById("iqamah-status").textContent = text;
+      }
+
+      function loadScriptOnce(url) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = url;
+          s.async = true;
+          const timer = setTimeout(() => reject(new Error("timeout")), 8000);
+          s.onload = () => { clearTimeout(timer); resolve(); };
+          s.onerror = () => { clearTimeout(timer); reject(new Error("load error")); };
+          document.head.appendChild(s);
+        });
+      }
+
+      async function fetchIqamahData() {
+        const hourBust = Math.floor(Date.now() / 3600000);
+        try {
+          await Promise.all([
+            loadScriptOnce(`https://iqamah.ca/salahschedule.js?t=${hourBust}`),
+            loadScriptOnce(`https://iqamah.ca/schedule.js?t=${hourBust}`),
+          ]);
+          // Classic script top-level const bindings are read directly (not via window.*)
+          if (typeof SALAH_SCHEDULE !== "undefined" && SALAH_SCHEDULE) {
+            salahSchedule = SALAH_SCHEDULE;
+            saveJsonCache(STORAGE_KEY_SALAH, salahSchedule);
+          }
+          if (typeof IQAMAH_SCHEDULE !== "undefined" && IQAMAH_SCHEDULE) {
+            iqamahSchedule = IQAMAH_SCHEDULE;
+            saveJsonCache(STORAGE_KEY_IQAMAH, iqamahSchedule);
+          }
+          if (salahSchedule && iqamahSchedule) {
+            iqamahLive = true;
+            rebuildScheduleIndex();
+            setIqamahStatus("live", "iqamah.ca · Live");
+            updatePrayerDisplay(getNow());
+          }
+        } catch {
+          if (salahSchedule && iqamahSchedule) {
+            setIqamahStatus("cached", "iqamah.ca · Cached");
+          } else {
+            setIqamahStatus("error", "iqamah.ca · Offline");
+            document.getElementById("next-sub").textContent = "Unable to reach iqamah.ca";
+          }
+        }
+      }
+
+      const PRAYER_KEYS = [
+        { key: "fajr",    name: "Fajr" },
+        { key: "zuhr",    name: "Dhuhr" },
+        { key: "asr",     name: "Asr" },
+        { key: "maghrib", name: "Maghrib" },
+        { key: "isha",    name: "Isha" },
+      ];
+
+      // Indexes schedule entries by MM-DD so rolling 12-month views still work
+      // seamlessly past iqamah.ca's published year boundary (clearly flagged as projected).
+      let salahByMd = null;
+      let iqamahByMd = null;
+      let scheduleCoverage = null;
+
+      function rebuildScheduleIndex() {
+        if (!salahSchedule || !iqamahSchedule) return;
+        salahByMd = {};
+        iqamahByMd = {};
+
+        const salahKeys = Object.keys(salahSchedule).sort();
+        const iqamahKeys = Object.keys(iqamahSchedule).sort();
+        for (const k of salahKeys) {
+          salahByMd[k.slice(5)] = { rec: salahSchedule[k], year: k.slice(0, 4) };
+        }
+        for (const k of iqamahKeys) {
+          iqamahByMd[k.slice(5)] = { rec: iqamahSchedule[k], year: k.slice(0, 4) };
+        }
+        scheduleCoverage = {
+          start: iqamahKeys[0] || salahKeys[0] || "",
+          end: salahKeys[salahKeys.length - 1] || iqamahKeys[iqamahKeys.length - 1] || "",
+          days: Math.max(salahKeys.length, iqamahKeys.length),
+        };
+      }
+
+      function lookupScheduleForIso(iso) {
+        if (!salahSchedule || !iqamahSchedule) return null;
+        if (salahSchedule[iso] && iqamahSchedule[iso]) {
+          return { salah: salahSchedule[iso], iqamah: iqamahSchedule[iso], projectedFromYear: null };
+        }
+        if (!salahByMd || !iqamahByMd) rebuildScheduleIndex();
+        let md = iso.slice(5);
+        if (md === "02-29" && (!salahByMd[md] || !iqamahByMd[md])) md = "02-28";
+        const sEntry = salahByMd && salahByMd[md];
+        const iEntry = iqamahByMd && iqamahByMd[md];
+        if (sEntry && iEntry) {
+          return {
+            salah: sEntry.rec,
+            iqamah: iEntry.rec,
+            projectedFromYear: sEntry.year,
+          };
+        }
+        return null;
+      }
+
+      function updatePrayerDisplay(now) {
+        if (!salahSchedule || !iqamahSchedule) return;
+
+        const todayKey = toIsoDate(now);
+        const todayData = lookupScheduleForIso(todayKey);
+
+        if (!todayData) {
+          document.getElementById("next-name").textContent = "Schedule Unavailable";
+          document.getElementById("next-sub").textContent = `No iqamah.ca entry for ${todayKey}`;
+          document.getElementById("next-countdown").textContent = "--";
+          return;
+        }
+
+        const todaySalah = todayData.salah;
+        const todayIqamah = todayData.iqamah;
+        document.getElementById("prayer-footer-left").textContent = todayData.projectedFromYear
+          ? `IISC Calgary (${todayData.projectedFromYear} reference)`
+          : "IISC Calgary Schedule";
+
+        // Fill table for today
+        document.getElementById("adhan-sunrise").textContent = todaySalah.sunrise || "—";
+
+        const resolvedToday = {};
+        for (const p of PRAYER_KEYS) {
+          const adhanStr = todaySalah[p.key] || "—";
+          const iqStr = resolveIqamahTime(todayIqamah[p.key], adhanStr);
+          resolvedToday[p.key] = {
+            adhanStr,
+            iqStr,
+            adhanDate: parseClockOnDate(adhanStr, now),
+            iqDate: parseClockOnDate(iqStr, now),
+          };
+          document.getElementById(`adhan-${p.key}`).textContent = adhanStr;
+          document.getElementById(`iqamah-${p.key}`).textContent = iqStr;
+        }
+
+        // Determine next event (Adhan or Iqamah) across today & tomorrow
+        let activeKey = null;
+        let nextInfo = null;
+
+        for (const p of PRAYER_KEYS) {
+          const item = resolvedToday[p.key];
+          const adhanFuture = item.adhanDate && item.adhanDate > now;
+          const iqFuture = item.iqDate && item.iqDate > now;
+
+          if (adhanFuture || iqFuture) {
+            activeKey = p.key;
+            const waitingForIqamah = !adhanFuture && iqFuture;
+            const targetDate = waitingForIqamah ? item.iqDate : (item.adhanDate || item.iqDate);
+            nextInfo = {
+              name: (p.key === "zuhr" && now.getDay() === 5) ? "Jumu‘ah / Dhuhr" : p.name,
+              adhanStr: item.adhanStr,
+              iqStr: item.iqStr,
+              targetDate,
+              waitingForIqamah,
+              isTomorrow: false,
+            };
+            break;
+          }
+        }
+
+        // After Isha Iqamah -> look up tomorrow's Fajr
+        if (!nextInfo) {
+          const tomorrow = addDays(now, 1);
+          const tData = lookupScheduleForIso(toIsoDate(tomorrow));
+          if (tData) {
+            const adhanStr = tData.salah.fajr;
+            const iqStr = resolveIqamahTime(tData.iqamah.fajr, adhanStr);
+            const adhanDate = parseClockOnDate(adhanStr, tomorrow);
+            nextInfo = {
+              name: "Fajr",
+              adhanStr,
+              iqStr,
+              targetDate: adhanDate,
+              waitingForIqamah: false,
+              isTomorrow: true,
+            };
+          }
+        }
+
+        // Style prayer rows
+        const sunriseDate = parseClockOnDate(todaySalah.sunrise, now);
+        const sunriseRow = document.querySelector('[data-prayer="sunrise"]');
+        if (sunriseRow) {
+          sunriseRow.classList.toggle("passed", Boolean(sunriseDate && sunriseDate <= now));
+        }
+
+        for (const p of PRAYER_KEYS) {
+          const row = document.querySelector(`[data-prayer="${p.key}"]`);
+          if (!row) continue;
+          const item = resolvedToday[p.key];
+          const endDate = item.iqDate || item.adhanDate;
+          const isPassed = Boolean(endDate && endDate <= now);
+          const isActive = p.key === activeKey;
+
+          row.classList.toggle("active", isActive);
+          row.classList.toggle("passed", isPassed && !isActive);
+
+          const nameCell = row.querySelector(".prayer-name-cell");
+          let tag = nameCell.querySelector(".prayer-tag");
+          if (isActive) {
+            if (!tag) {
+              tag = document.createElement("span");
+              tag.className = "prayer-tag";
+              nameCell.appendChild(tag);
+            }
+            tag.textContent = nextInfo && nextInfo.waitingForIqamah ? "Iqamah" : "Next";
+          } else if (tag) {
+            tag.remove();
+          }
+        }
+
+        // Render next-prayer banner
+        const banner = document.getElementById("next-banner");
+        if (nextInfo && nextInfo.targetDate) {
+          const diff = nextInfo.targetDate - now;
+          banner.classList.toggle("iqamah-soon", nextInfo.waitingForIqamah);
+          document.getElementById("next-label").textContent = nextInfo.waitingForIqamah
+            ? "Iqamah Starting Soon"
+            : (nextInfo.isTomorrow ? "Next Prayer · Tomorrow" : "Next Prayer");
+          document.getElementById("next-name").textContent = nextInfo.name;
+          document.getElementById("next-sub").textContent =
+            `Adhan ${nextInfo.adhanStr}  ·  Iqamah ${nextInfo.iqStr}`;
+          document.getElementById("next-countdown").textContent = formatCountdown(diff);
+          document.getElementById("next-countdown-sub").textContent =
+            nextInfo.waitingForIqamah ? "until iqamah" : "until adhan";
+        }
+      }
+
+      /* ── WEATHER (OPEN-METEO) ────────────────────────────────────── */
+      const WMO_MAP = {
+        0:  ["Clear Sky", "clear"],
+        1:  ["Mostly Clear", "partly"],
+        2:  ["Partly Cloudy", "partly"],
+        3:  ["Overcast", "cloudy"],
+        45: ["Fog", "fog"],
+        48: ["Rime Fog", "fog"],
+        51: ["Light Drizzle", "rain"],
+        53: ["Drizzle", "rain"],
+        55: ["Heavy Drizzle", "rain"],
+        56: ["Freezing Drizzle", "sleet"],
+        57: ["Freezing Drizzle", "sleet"],
+        61: ["Light Rain", "rain"],
+        63: ["Rain", "rain"],
+        65: ["Heavy Rain", "rain"],
+        66: ["Freezing Rain", "sleet"],
+        67: ["Freezing Rain", "sleet"],
+        71: ["Light Snow", "snow"],
+        73: ["Snow", "snow"],
+        75: ["Heavy Snow", "snow"],
+        77: ["Snow Grains", "snow"],
+        80: ["Rain Showers", "rain"],
+        81: ["Showers", "rain"],
+        82: ["Heavy Showers", "rain"],
+        85: ["Snow Showers", "snow"],
+        86: ["Heavy Snow Showers", "snow"],
+        95: ["Thunderstorm", "storm"],
+        96: ["Thunderstorm & Hail", "storm"],
+        99: ["Severe Storm", "storm"],
+      };
+
+      function weatherSvg(kind, isDay = 1) {
+        const sun = `<circle cx="32" cy="32" r="12" fill="var(--wx-sun)"/><g stroke="var(--wx-sun)" stroke-width="3" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="14"/><line x1="32" y1="50" x2="32" y2="56"/><line x1="8" y1="32" x2="14" y2="32"/><line x1="50" y1="32" x2="56" y2="32"/><line x1="15" y1="15" x2="19.5" y2="19.5"/><line x1="44.5" y1="44.5" x2="49" y2="49"/><line x1="49" y1="15" x2="44.5" y2="19.5"/><line x1="19.5" y1="44.5" x2="15" y2="49"/></g>`;
+        const moon = `<path d="M40 16a16 16 0 1 0 10 28 13 13 0 1 1-10-28z" fill="var(--wx-moon)"/>`;
+        const cloud = `<path d="M20 44h25a10 10 0 0 0 1-19.95A13 13 0 0 0 21 21a11 11 0 0 0-1 23z" fill="var(--wx-cloud)" stroke="var(--wx-cloud-stroke)" stroke-width="2.5" stroke-linejoin="round"/>`;
+        const cloudDark = `<path d="M19 41h26a9.5 9.5 0 0 0 1-18.95A12.5 12.5 0 0 0 21.5 19 10.5 10.5 0 0 0 19 41z" fill="var(--wx-cloud-dark)"/>`;
+
+        let inner = cloud;
+        if (kind === "clear") {
+          inner = isDay ? sun : moon;
+        } else if (kind === "partly") {
+          inner = isDay
+            ? `<g transform="translate(8,-6) scale(0.72)">${sun}</g>${cloud}`
+            : `<g transform="translate(10,-6) scale(0.75)">${moon}</g>${cloud}`;
+        } else if (kind === "cloudy") {
+          inner = `<g transform="translate(6,-6) scale(0.82)" opacity="0.65">${cloudDark}</g>${cloud}`;
+        } else if (kind === "fog") {
+          inner = `<g transform="translate(0,-6)">${cloudDark}</g><g stroke="var(--wx-cloud-dark)" stroke-width="3" stroke-linecap="round"><line x1="14" y1="44" x2="50" y2="44"/><line x1="18" y1="51" x2="46" y2="51"/></g>`;
+        } else if (kind === "rain" || kind === "sleet") {
+          inner = `<g transform="translate(0,-5)">${cloudDark}</g><g stroke="var(--wx-rain)" stroke-width="3" stroke-linecap="round"><line x1="22" y1="42" x2="19" y2="51"/><line x1="32" y1="42" x2="29" y2="53"/><line x1="42" y1="42" x2="39" y2="51"/></g>`;
+        } else if (kind === "snow") {
+          inner = `<g transform="translate(0,-5)">${cloud}</g><g fill="var(--wx-snow)"><circle cx="22" cy="46" r="2.6"/><circle cx="32" cy="50" r="2.6"/><circle cx="42" cy="46" r="2.6"/><circle cx="27" cy="54" r="2.1"/><circle cx="37" cy="54" r="2.1"/></g>`;
+        } else if (kind === "storm") {
+          inner = `<g transform="translate(0,-5)">${cloudDark}</g><polygon points="33,38 25,50 31,50 28,59 40,46 34,46" fill="var(--wx-bolt)"/>`;
+        }
+        return `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">${inner}</svg>`;
+      }
+
+      function formatTemp(celsius) {
+        if (celsius == null || Number.isNaN(celsius)) return "--°";
+        const val = settings.unit === "F" ? (celsius * 9) / 5 + 32 : celsius;
+        return `${Math.round(val)}°`;
+      }
+
+      function formatHour12(isoDateTime) {
+        const hh = parseInt(String(isoDateTime || "").slice(11, 13), 10);
+        if (Number.isNaN(hh)) return "--";
+        const suffix = hh >= 12 ? "PM" : "AM";
+        return `${hh % 12 || 12} ${suffix}`;
+      }
+
+      function renderWeather(data) {
+        if (!data || !data.current || !data.daily) return;
+        const cur = data.current;
+        const daily = data.daily;
+        const [desc, kind] = WMO_MAP[cur.weather_code] || ["Fair", "partly"];
+
+        document.getElementById("weather-city-label").textContent = `Weather · ${settings.city || "Local"}`;
+        document.getElementById("weather-icon").innerHTML = weatherSvg(kind, cur.is_day);
+        document.getElementById("weather-temp").textContent = formatTemp(cur.temperature_2m);
+        document.getElementById("weather-desc").textContent = desc;
+        document.getElementById("metric-feels").textContent = formatTemp(cur.apparent_temperature);
+        document.getElementById("metric-hilo").textContent =
+          `${formatTemp(daily.temperature_2m_max[0])} / ${formatTemp(daily.temperature_2m_min[0])}`;
+
+        const windVal = settings.unit === "F"
+          ? `${Math.round(cur.wind_speed_10m * 0.621371)} mph`
+          : `${Math.round(cur.wind_speed_10m)} km/h`;
+        document.getElementById("metric-wind").textContent = windVal;
+        document.getElementById("metric-humidity").textContent = `${Math.round(cur.relative_humidity_2m)}%`;
+
+        // Next 6 hours forecast
+        const hourlyStrip = document.getElementById("hourly-strip");
+        if (hourlyStrip && data.hourly && Array.isArray(data.hourly.time)) {
+          hourlyStrip.innerHTML = "";
+          const hTimes = data.hourly.time;
+          // Start at the first hourly slot strictly after current.time
+          let startIdx = hTimes.findIndex((t) => t > cur.time);
+          if (startIdx === -1) startIdx = 0;
+
+          const count = Math.min(6, hTimes.length - startIdx);
+          for (let offset = 0; offset < count; offset++) {
+            const idx = startIdx + offset;
+            const [, hKind] = WMO_MAP[data.hourly.weather_code[idx]] || ["Fair", "partly"];
+            const isDay = data.hourly.is_day ? data.hourly.is_day[idx] : 1;
+            const precip = data.hourly.precipitation_probability
+              ? data.hourly.precipitation_probability[idx]
+              : null;
+
+            const item = document.createElement("div");
+            item.className = "hourly-item";
+            item.innerHTML = `
+              <span class="hourly-time">${formatHour12(hTimes[idx])}</span>
+              <div class="hourly-icon">${weatherSvg(hKind, isDay)}</div>
+              <span class="hourly-temp">${formatTemp(data.hourly.temperature_2m[idx])}</span>
+              <span class="hourly-precip${precip >= 20 ? " likely" : ""}">${precip != null ? precip + "%" : ""}</span>
+            `;
+            hourlyStrip.appendChild(item);
+          }
+        }
+
+        // 3-day upcoming forecast (indices 1..3)
+        const strip = document.getElementById("forecast-strip");
+        strip.innerHTML = "";
+        for (let i = 1; i <= 3; i++) {
+          if (!daily.time[i]) break;
+          const d = new Date(daily.time[i] + "T12:00:00");
+          const dayName = i === 1 ? "Tomorrow" : d.toLocaleDateString("en-US", { weekday: "short" });
+          const [, fKind] = WMO_MAP[daily.weather_code[i]] || ["Fair", "partly"];
+          const precip = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null;
+
+          const card = document.createElement("div");
+          card.className = "forecast-day";
+          card.innerHTML = `
+            <div class="forecast-left">
+              <span class="forecast-name">${dayName}</span>
+              <span class="forecast-rain">${precip != null ? precip + "% precip" : ""}</span>
+            </div>
+            <div class="forecast-right">
+              <div class="forecast-icon">${weatherSvg(fKind, 1)}</div>
+              <div class="forecast-temps">
+                <span class="forecast-hi">${formatTemp(daily.temperature_2m_max[i])}</span>
+                <span class="forecast-lo">${formatTemp(daily.temperature_2m_min[i])}</span>
+              </div>
+            </div>
+          `;
+          strip.appendChild(card);
+        }
+      }
+
+      async function fetchWeather() {
+        const lat = Number(settings.lat) || DEFAULT_SETTINGS.lat;
+        const lon = Number(settings.lon) || DEFAULT_SETTINGS.lon;
+        const url =
+          `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}` +
+          `&longitude=${encodeURIComponent(lon)}` +
+          `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day` +
+          `&hourly=temperature_2m,weather_code,precipitation_probability,is_day` +
+          `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+          `&timezone=auto&forecast_days=4&forecast_hours=8`;
+
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          saveJsonCache(STORAGE_KEY_WEATHER, data);
+          renderWeather(data);
+          const now = getNow();
+          const hh = now.getHours() % 12 || 12;
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          const ap = now.getHours() >= 12 ? "PM" : "AM";
+          document.getElementById("weather-updated").textContent = `Updated ${hh}:${mm} ${ap}`;
+        } catch {
+          const cached = loadJsonCache(STORAGE_KEY_WEATHER);
+          if (cached) {
+            renderWeather(cached);
+            document.getElementById("weather-updated").textContent = "Cached";
+          } else {
+            document.getElementById("weather-desc").textContent = "Weather offline";
+            document.getElementById("weather-updated").textContent = "Offline";
+          }
+        }
+      }
+
+      /* ── SCREEN WAKE LOCK (KEEPS TABLET SCREEN AWAKE) ────────────── */
+      async function requestWakeLock() {
+        const el = document.getElementById("wake-status");
+        if (!("wakeLock" in navigator)) {
+          el.textContent = "Tip: Use Kiosk / Stay Awake";
+          return;
+        }
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          el.textContent = "Screen Wake: Active";
+          wakeLockSentinel.addEventListener("release", () => {
+            el.textContent = "Screen Wake: Paused";
+          });
+        } catch {
+          el.textContent = "Tap screen to keep awake";
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          requestWakeLock();
+        }
+      });
+
+      /* ── UI CONTROLS & SETTINGS MODAL ────────────────────────────── */
+      let toastTimer = null;
+
+      function applyTheme(themeId, announce = false) {
+        const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
+        document.documentElement.setAttribute("data-theme", theme.id);
+        const meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", theme.metaColor);
+        if (announce) {
+          const toast = document.getElementById("theme-toast");
+          if (toast) {
+            toast.textContent = `Theme: ${theme.label}`;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+          }
+        }
+      }
+
+      function applyVisualSettings() {
+        applyTheme(settings.theme, false);
+        document.body.classList.toggle("hide-seconds", !settings.showSeconds);
+        lastRenderedDateKey = ""; // force date/Hijri re-render
+      }
+
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        const idx = THEMES.findIndex((t) => t.id === settings.theme);
+        const next = THEMES[(idx + 1) % THEMES.length];
+        settings.theme = next.id;
+        saveJsonCache(STORAGE_KEY_SETTINGS, settings);
+        applyTheme(next.id, true);
+      });
+
+      const modal = document.getElementById("settings-modal");
+
+      document.getElementById("btn-settings").addEventListener("click", () => {
+        document.getElementById("set-theme").value = settings.theme || "midnight";
+        document.getElementById("set-city").value = settings.city;
+        document.getElementById("set-lat").value = settings.lat;
+        document.getElementById("set-lon").value = settings.lon;
+        document.getElementById("set-unit").value = settings.unit;
+        document.getElementById("set-seconds").checked = settings.showSeconds;
+        document.getElementById("set-calgary-tz").checked = settings.calgaryTzLock;
+        document.getElementById("set-hijri-offset").value = String(settings.hijriOffset);
+        document.getElementById("set-night-dim").checked = settings.nightDim;
+        modal.classList.add("open");
+      });
+
+      // Live preview when picking a theme in the dropdown
+      document.getElementById("set-theme").addEventListener("change", (e) => {
+        applyTheme(e.target.value, false);
+      });
+
+      function closeSettingsModal() {
+        applyTheme(settings.theme, false); // revert if user cancelled after previewing
+        modal.classList.remove("open");
+      }
+
+      document.getElementById("btn-close-settings").addEventListener("click", closeSettingsModal);
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeSettingsModal();
+      });
+
+      document.getElementById("btn-save-settings").addEventListener("click", () => {
+        settings = {
+          theme: document.getElementById("set-theme").value || "midnight",
+          city: document.getElementById("set-city").value.trim() || "Calgary",
+          lat: parseFloat(document.getElementById("set-lat").value) || DEFAULT_SETTINGS.lat,
+          lon: parseFloat(document.getElementById("set-lon").value) || DEFAULT_SETTINGS.lon,
+          unit: document.getElementById("set-unit").value,
+          showSeconds: document.getElementById("set-seconds").checked,
+          calgaryTzLock: document.getElementById("set-calgary-tz").checked,
+          hijriOffset: parseInt(document.getElementById("set-hijri-offset").value, 10) || 0,
+          nightDim: document.getElementById("set-night-dim").checked,
+        };
+        saveJsonCache(STORAGE_KEY_SETTINGS, settings);
+        applyVisualSettings();
+        fetchWeather();
+        modal.classList.remove("open");
+      });
+
+      document.getElementById("btn-fullscreen").addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+        requestWakeLock();
+      });
+
+      document.getElementById("btn-refresh").addEventListener("click", () => {
+        fetchWeather();
+        if (navigator.onLine) {
+          location.reload();
+        }
+      });
+
+      /* ── 12-MONTH TIMETABLE MODAL (CURRENT MONTH + 11 MORE) ──────── */
+      const monthlyModal = document.getElementById("monthly-modal");
+      const MONTHS_FULL = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December",
+      ];
+      const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const DOW_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+      let monthlyOffset = 0; // 0 = current month, 1..11 = next 11 months
+      let monthlyMode = "iqamah"; // "iqamah" | "adhan"
+
+      function getHorizonMonth(offset) {
+        const now = getNow();
+        const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        return { year: d.getFullYear(), month: d.getMonth() };
+      }
+
+      function renderMonthlyModal(scrollToToday = false) {
+        if (!salahSchedule || !iqamahSchedule) return;
+        rebuildScheduleIndex();
+
+        const now = getNow();
+        const todayIso = toIsoDate(now);
+        const { year, month } = getHorizonMonth(monthlyOffset);
+
+        document.getElementById("monthly-heading").textContent = `${MONTHS_FULL[month]} ${year}`;
+
+        // Render 12-month quick selector strip (current month + 11 upcoming)
+        const pillsEl = document.getElementById("month-pills");
+        pillsEl.innerHTML = "";
+        for (let i = 0; i < 12; i++) {
+          const hm = getHorizonMonth(i);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "month-pill" + (i === monthlyOffset ? " active" : "");
+          btn.innerHTML = `${MONTHS_SHORT[hm.month]}<small>'${String(hm.year).slice(-2)}</small>`;
+          btn.addEventListener("click", () => {
+            monthlyOffset = i;
+            renderMonthlyModal(i === 0);
+          });
+          pillsEl.appendChild(btn);
+        }
+
+        // Table header
+        const thead = document.getElementById("monthly-thead");
+        const isAdhan = monthlyMode === "adhan";
+        thead.innerHTML = isAdhan
+          ? "<tr><th>Date</th><th>Fajr</th><th>Sunrise</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr>"
+          : "<tr><th>Date</th><th>Fajr</th><th>Dhuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr>";
+
+        // Table rows for every day of selected month
+        const tbody = document.getElementById("monthly-tbody");
+        tbody.innerHTML = "";
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        let projectedDays = 0;
+        let projectedFrom = null;
+        let todayRowEl = null;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(year, month, day);
+          const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const entry = lookupScheduleForIso(iso);
+          if (entry && entry.projectedFromYear) {
+            projectedDays++;
+            projectedFrom = entry.projectedFromYear;
+          }
+
+          const tr = document.createElement("tr");
+          if (iso === todayIso) {
+            tr.classList.add("is-today");
+            todayRowEl = tr;
+          }
+          if (d.getDay() === 0 && day > 1) tr.classList.add("week-start");
+          if (d.getDay() === 5) tr.classList.add("is-friday");
+
+          const sRec = entry ? entry.salah : null;
+          const iRec = entry ? entry.iqamah : null;
+
+          let cells = `<td>${day}<span class="dow">${DOW_SHORT[d.getDay()]}</span></td>`;
+          if (isAdhan) {
+            cells += `<td>${sRec ? sRec.fajr : "—"}</td>`;
+            cells += `<td>${sRec ? sRec.sunrise : "—"}</td>`;
+            cells += `<td>${sRec ? sRec.zuhr : "—"}</td>`;
+            cells += `<td>${sRec ? sRec.asr : "—"}</td>`;
+            cells += `<td>${sRec ? sRec.maghrib : "—"}</td>`;
+            cells += `<td>${sRec ? sRec.isha : "—"}</td>`;
+          } else {
+            for (const p of PRAYER_KEYS) {
+              const val = iRec ? resolveIqamahTime(iRec[p.key], sRec ? sRec[p.key] : "") : "—";
+              cells += `<td>${val}</td>`;
+            }
+          }
+          tr.innerHTML = cells;
+          tbody.appendChild(tr);
+        }
+
+        // Coverage & projection status notes
+        const covEl = document.getElementById("monthly-coverage");
+        if (scheduleCoverage && scheduleCoverage.start) {
+          covEl.textContent = `Cached from iqamah.ca: ${scheduleCoverage.start} to ${scheduleCoverage.end} (${scheduleCoverage.days} days)`;
+        }
+        const modeNoteEl = document.getElementById("monthly-mode-note");
+        if (projectedDays > 0 && projectedFrom) {
+          modeNoteEl.innerHTML = `<span class="warn">Projected from ${projectedFrom} schedule until ${year} is published</span>`;
+        } else {
+          modeNoteEl.textContent = isAdhan ? "Official Adhan / Salah times" : "Official resolved Iqamah times";
+        }
+
+        // Scroll to top or today's row
+        const scrollBox = document.getElementById("monthly-scroll");
+        if (scrollToToday && todayRowEl) {
+          requestAnimationFrame(() => todayRowEl.scrollIntoView({ block: "center" }));
+        } else {
+          scrollBox.scrollTop = 0;
+        }
+      }
+
+      document.getElementById("btn-monthly").addEventListener("click", () => {
+        monthlyOffset = 0;
+        monthlyModal.classList.add("open");
+        renderMonthlyModal(true);
+      });
+
+      document.getElementById("btn-close-monthly").addEventListener("click", () => {
+        monthlyModal.classList.remove("open");
+      });
+
+      monthlyModal.addEventListener("click", (e) => {
+        if (e.target === monthlyModal) monthlyModal.classList.remove("open");
+      });
+
+      document.getElementById("btn-month-prev").addEventListener("click", () => {
+        monthlyOffset = (monthlyOffset + 11) % 12;
+        renderMonthlyModal(monthlyOffset === 0);
+      });
+
+      document.getElementById("btn-month-next").addEventListener("click", () => {
+        monthlyOffset = (monthlyOffset + 1) % 12;
+        renderMonthlyModal(monthlyOffset === 0);
+      });
+
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          monthlyMode = btn.dataset.mode;
+          document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderMonthlyModal(false);
+        });
+      });
+
+      /* ── BOOTSTRAP & PERIODIC REFRESH ────────────────────────────── */
+      applyVisualSettings();
+
+      // Render cached weather & prayer times immediately for instant startup
+      const cachedWeather = loadJsonCache(STORAGE_KEY_WEATHER);
+      if (cachedWeather) renderWeather(cachedWeather);
+      if (salahSchedule && iqamahSchedule) {
+        rebuildScheduleIndex();
+        setIqamahStatus("cached", "iqamah.ca · Syncing…");
+      }
+
+      updateClock();
+      fetchIqamahData();
+      fetchWeather();
+      requestWakeLock();
+
+      // Refresh weather every 15 minutes
+      setInterval(fetchWeather, 15 * 60 * 1000);
+
+      // Reload once every 6 hours (only when online) to pick up any iqamah.ca schedule updates
+      setInterval(() => {
+        if (navigator.onLine) {
+          location.reload();
+        }
+      }, 6 * 60 * 60 * 1000);
+    })();
+  </script>
+</body>
+</html>
