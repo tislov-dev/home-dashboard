@@ -826,9 +826,9 @@
 
     .weather-metrics {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: clamp(5px, 0.75vh, 10px) clamp(6px, 0.75vw, 10px);
+      grid-template-columns: 0.94fr 1.2fr;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: clamp(4px, 0.6vh, 8px) clamp(6px, 0.7vw, 10px);
       height: 100%;
     }
 
@@ -836,30 +836,57 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: clamp(5px, 0.85vh, 11px) clamp(8px, 0.95vw, 13px);
+      padding: clamp(3px, 0.5vh, 7px) clamp(7px, 0.85vw, 12px);
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       min-width: 0;
     }
 
+    .metric.metric-feels {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      background: var(--accent-soft);
+      border: var(--card-border-width) solid var(--accent-border);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(2px, 0.4vh, 6px);
+      padding: clamp(6px, 0.9vh, 12px) clamp(6px, 0.7vw, 10px);
+      text-align: center;
+    }
+
     .metric-label {
-      font-size: max(10px, min(1.05vw, 1.85vh));
+      font-size: max(10px, min(0.95vw, 1.7vh));
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
       white-space: nowrap;
     }
 
+    .metric.metric-feels .metric-label {
+      font-size: max(11px, min(1.15vw, 2vh));
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
     .metric-value {
-      font-size: max(18px, min(2.3vw, 4.2vh));
+      font-size: max(14px, min(1.68vw, 3vh));
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
-      line-height: 1.05;
+      line-height: 1;
       white-space: nowrap;
+    }
+
+    .metric.metric-feels .metric-value {
+      font-size: max(38px, min(4.8vw, 8.8vh));
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.04em;
+      line-height: 0.92;
     }
 
     /* Next 6 Hours Strip */
@@ -1720,20 +1747,20 @@
           </div>
 
           <div class="weather-metrics">
-            <div class="metric">
+            <div class="metric metric-feels">
               <span class="metric-label">Feels Like</span>
               <span class="metric-value" id="metric-feels">--°</span>
             </div>
             <div class="metric">
-              <span class="metric-label">High / Low</span>
-              <span class="metric-value" id="metric-hilo">-- / --</span>
+              <span class="metric-label">Hi / Lo</span>
+              <span class="metric-value" id="metric-hilo">--/--</span>
             </div>
             <div class="metric">
               <span class="metric-label">Wind</span>
               <span class="metric-value" id="metric-wind">--</span>
             </div>
             <div class="metric">
-              <span class="metric-label">Humidity</span>
+              <span class="metric-label">Hum</span>
               <span class="metric-value" id="metric-humidity">--%</span>
             </div>
           </div>
