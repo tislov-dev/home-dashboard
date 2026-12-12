@@ -1,6 +1,8 @@
 # Home Dashboard
 
-A lightweight, single-file (`index.html`) wall/desk dashboard designed for repurposing an Android tablet (built for the Samsung Galaxy Tab S6 Lite).
+A lightweight, installable PWA wall/desk dashboard designed for repurposing an Android tablet (built for the Samsung Galaxy Tab S6 Lite).
+
+**Live Dashboard:** https://tislov-dev.github.io/home-dashboard/
 
 ## Features
 

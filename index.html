@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" id="meta-theme-color" content="#0b1017" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>Home Dashboard — Time, Weather &amp; Prayer Times</title>
   <style>
     /* ── THEME TOKENS (DEFAULT: MIDNIGHT GOLD) ───────────────────── */
@@ -2481,8 +2486,14 @@
       fetchWeather();
       requestWakeLock();
 
-      // Refresh weather every 15 minutes
+      // Refresh weather every 15 minutes (and right away if Wi-Fi reconnects)
       setInterval(fetchWeather, 15 * 60 * 1000);
+      window.addEventListener("online", fetchWeather);
+
+      // Register offline shell service worker (enables Android Chrome PWA install)
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
 
       // Reload once every 6 hours (only when online) to pick up any iqamah.ca schedule updates
       setInterval(() => {

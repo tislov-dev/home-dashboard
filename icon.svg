@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111b"/>
+      <stop offset="100%" stop-color="#142033"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Outer subtle gold clock ring -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#f0b956" stroke-width="14" opacity="0.28"/>
+  <!-- 4 cardinal clock ticks -->
+  <g stroke="#f0b956" stroke-width="12" stroke-linecap="round" opacity="0.7">
+    <line x1="256" y1="98" x2="256" y2="122"/>
+    <line x1="256" y1="390" x2="256" y2="414"/>
+    <line x1="98" y1="256" x2="122" y2="256"/>
+    <line x1="390" y1="256" x2="414" y2="256"/>
+  </g>
+  <!-- Crescent accent (top right inside dial) -->
+  <path d="M324 146a44 44 0 1 0 26 78 35 35 0 1 1-26-78z" fill="#f0b956"/>
+  <!-- Clock hands -->
+  <line x1="256" y1="256" x2="256" y2="164" stroke="#f4f7fb" stroke-width="18" stroke-linecap="round"/>
+  <line x1="256" y1="256" x2="328" y2="296" stroke="#f0b956" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="16" fill="#f4f7fb"/>
+</svg>
