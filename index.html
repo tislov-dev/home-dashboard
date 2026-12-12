@@ -59,7 +59,7 @@
       --monthly-head-bg: #141f31;
       --radius: 22px;
       --radius-sm: 13px;
-      --gap: clamp(14px, 1.8vw, 24px);
+      --gap: clamp(10px, 1.25vw, 18px);
       /* Weather SVG tokens */
       --wx-sun: #f7c948;
       --wx-moon: #e6c873;
@@ -353,11 +353,11 @@
     /* Main grid: optimized for Tab S6 Lite 5:3 landscape (2000x1200) */
     .dashboard {
       display: grid;
-      grid-template-columns: 1.22fr 0.96fr;
+      grid-template-columns: 1.06fr 1.08fr;
       gap: var(--gap);
       width: 100vw;
       height: 100vh;
-      padding: clamp(16px, 2.2vw, 30px);
+      padding: clamp(10px, 1.3vw, 22px);
       position: relative;
       z-index: 1;
     }
@@ -380,26 +380,33 @@
 
     /* ── CLOCK & DATE CARD ───────────────────────────────────────── */
     .clock-card {
-      padding: clamp(16px, 2.4vh, 32px) clamp(22px, 2.8vw, 38px);
+      padding: clamp(12px, 1.8vh, 24px) clamp(18px, 2.2vw, 30px) clamp(14px, 2vh, 26px);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      gap: clamp(4px, 0.8vh, 10px);
       position: relative;
     }
 
-    .top-controls {
-      position: absolute;
-      top: 16px;
-      right: 16px;
+    .clock-top-row {
       display: flex;
-      gap: 8px;
-      z-index: 5;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 32px;
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-left: auto;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       border: 1px solid var(--border-control);
       background: var(--surface-control);
       color: var(--text-muted);
@@ -414,29 +421,31 @@
       border-color: var(--accent-border);
     }
     .icon-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
     }
 
     .time-row {
       display: flex;
       align-items: baseline;
-      gap: clamp(10px, 1.3vw, 18px);
-      line-height: 0.96;
+      gap: clamp(8px, 1.1vw, 16px);
+      line-height: 0.88;
       font-variant-numeric: tabular-nums;
+      padding: clamp(2px, 0.4vh, 6px) 0;
     }
 
     .time-hm {
-      font-size: clamp(3.8rem, min(10vw, 13.5vh), 8.4rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
+      font-size: clamp(5rem, min(12vw, 20.5vh), 10.2rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
       color: var(--text-primary);
+      white-space: nowrap;
     }
 
     .time-colon {
       display: inline-block;
-      margin: 0 0.02em;
-      opacity: 0.85;
+      margin: 0 0.015em;
+      opacity: 0.88;
     }
 
     .time-side {
@@ -444,49 +453,51 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: flex-end;
-      gap: 4px;
-      padding-bottom: clamp(6px, 0.9vw, 12px);
+      gap: 3px;
+      padding-bottom: clamp(4px, 0.7vh, 10px);
     }
 
     .time-ampm {
-      font-size: clamp(1.4rem, 2.5vw, 2.3rem);
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-size: clamp(1.7rem, min(3vw, 5.2vh), 2.9rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
       color: var(--accent);
+      line-height: 1;
     }
 
     .time-sec {
-      font-size: clamp(1.1rem, 1.8vw, 1.6rem);
-      font-weight: 500;
-      color: var(--text-muted);
+      font-size: clamp(1.2rem, min(2vw, 3.4vh), 1.9rem);
+      font-weight: 600;
+      color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
     body.hide-seconds .time-sec {
       display: none;
     }
 
     .date-block {
-      margin-top: clamp(8px, 1.3vh, 18px);
+      margin-top: clamp(2px, 0.5vh, 8px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 16px;
+      gap: 6px 14px;
     }
 
     .date-gregorian {
-      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
-      font-weight: 500;
+      font-size: clamp(1.1rem, min(1.9vw, 3.2vh), 1.7rem);
+      font-weight: 600;
       color: var(--text-strong);
       letter-spacing: -0.01em;
     }
 
     .date-hijri {
-      font-size: clamp(0.95rem, 1.45vw, 1.2rem);
-      font-weight: 500;
+      font-size: clamp(0.84rem, min(1.3vw, 2.2vh), 1.12rem);
+      font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -496,11 +507,11 @@
 
     /* ── WEATHER CARD ────────────────────────────────────────────── */
     .weather-card {
-      padding: clamp(14px, 2vh, 24px) clamp(20px, 2.5vw, 32px);
+      padding: clamp(11px, 1.5vh, 20px) clamp(16px, 2vw, 26px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(8px, 1.2vh, 14px);
+      gap: clamp(6px, 0.9vh, 11px);
       min-height: 0;
     }
 
@@ -512,7 +523,7 @@
     }
 
     .section-eyebrow {
-      font-size: clamp(0.75rem, 1.05vw, 0.88rem);
+      font-size: clamp(0.74rem, 1vw, 0.88rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
@@ -520,7 +531,7 @@
     }
 
     .weather-updated {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -528,29 +539,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .weather-main {
       display: flex;
       align-items: center;
-      gap: clamp(12px, 1.6vw, 22px);
+      gap: clamp(10px, 1.3vw, 18px);
     }
 
     .weather-icon-lg {
-      width: clamp(54px, min(7vw, 10vh), 86px);
-      height: clamp(54px, min(7vw, 10vh), 86px);
+      width: clamp(48px, min(6vw, 8.8vh), 76px);
+      height: clamp(48px, min(6vw, 8.8vh), 76px);
       flex-shrink: 0;
     }
 
     .weather-temp-wrap {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .weather-temp {
-      font-size: clamp(2.5rem, min(5vw, 7.2vh), 4.2rem);
+      font-size: clamp(2.2rem, min(4.4vw, 6.6vh), 3.8rem);
       font-weight: 700;
       line-height: 1;
       letter-spacing: -0.03em;
@@ -558,15 +569,15 @@
     }
 
     .weather-desc {
-      font-size: clamp(0.95rem, 1.45vw, 1.22rem);
+      font-size: clamp(0.9rem, min(1.35vw, 2.2vh), 1.18rem);
       font-weight: 500;
       color: var(--text-secondary);
     }
 
     .weather-metrics {
       display: grid;
-      grid-template-columns: repeat(2, minmax(88px, auto));
-      gap: clamp(6px, 0.8vh, 10px) clamp(14px, 1.8vw, 24px);
+      grid-template-columns: repeat(2, minmax(82px, auto));
+      gap: clamp(4px, 0.6vh, 8px) clamp(12px, 1.4vw, 20px);
     }
 
     .metric {
@@ -576,14 +587,14 @@
     }
 
     .metric-label {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
     }
 
     .metric-value {
-      font-size: clamp(0.94rem, 1.38vw, 1.16rem);
+      font-size: clamp(0.9rem, min(1.3vw, 2.1vh), 1.14rem);
       font-weight: 600;
       color: var(--text-strong);
       font-variant-numeric: tabular-nums;
@@ -593,13 +604,13 @@
     .hourly-block {
       display: flex;
       flex-direction: column;
-      gap: clamp(5px, 0.8vh, 8px);
-      padding-top: clamp(8px, 1.1vh, 12px);
+      gap: clamp(4px, 0.6vh, 7px);
+      padding-top: clamp(6px, 0.9vh, 10px);
       border-top: 1px solid var(--border-subtle);
     }
 
     .sub-eyebrow {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.11em;
@@ -609,41 +620,41 @@
     .hourly-strip {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(6px, 0.8vw, 10px);
+      gap: clamp(5px, 0.65vw, 9px);
     }
 
     .hourly-item {
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: clamp(6px, 0.9vh, 10px) 4px;
+      padding: clamp(5px, 0.7vh, 8px) 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(2px, 0.4vh, 5px);
+      gap: clamp(1px, 0.3vh, 4px);
       font-variant-numeric: tabular-nums;
     }
 
     .hourly-time {
-      font-size: clamp(0.72rem, 0.95vw, 0.84rem);
+      font-size: clamp(0.7rem, 0.9vw, 0.82rem);
       font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
     }
 
     .hourly-icon {
-      width: clamp(24px, min(2.8vw, 4vh), 34px);
-      height: clamp(24px, min(2.8vw, 4vh), 34px);
+      width: clamp(22px, min(2.5vw, 3.6vh), 32px);
+      height: clamp(22px, min(2.5vw, 3.6vh), 32px);
     }
 
     .hourly-temp {
-      font-size: clamp(0.9rem, 1.25vw, 1.08rem);
+      font-size: clamp(0.88rem, 1.2vw, 1.05rem);
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .hourly-precip {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
     }
     .hourly-precip.likely {
@@ -654,8 +665,8 @@
     .forecast-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(8px, 1vw, 14px);
-      padding-top: clamp(8px, 1.1vh, 12px);
+      gap: clamp(6px, 0.8vw, 12px);
+      padding-top: clamp(6px, 0.9vh, 10px);
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -663,11 +674,11 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: clamp(6px, 0.9vh, 11px) clamp(10px, 1.2vw, 14px);
+      padding: clamp(5px, 0.7vh, 9px) clamp(8px, 1vw, 12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .forecast-left {
@@ -721,11 +732,11 @@
 
     /* ── PRAYER CARD (RIGHT COLUMN) ──────────────────────────────── */
     .prayer-card {
-      padding: clamp(18px, 2.2vw, 28px) clamp(20px, 2.4vw, 30px);
+      padding: clamp(12px, 1.7vh, 22px) clamp(14px, 1.8vw, 24px);
       display: flex;
       flex-direction: column;
       min-height: 0;
-      gap: clamp(12px, 1.5vh, 18px);
+      gap: clamp(8px, 1.1vh, 14px);
     }
 
     .prayer-header {
@@ -795,11 +806,11 @@
       background: var(--banner-bg);
       border: var(--card-border-width) solid var(--banner-border);
       border-radius: var(--radius-sm);
-      padding: clamp(14px, 1.8vh, 20px) clamp(16px, 2vw, 22px);
+      padding: clamp(10px, 1.4vh, 16px) clamp(14px, 1.8vw, 20px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       color: var(--banner-fg);
       transition: border-color 0.3s, background 0.3s;
     }
@@ -812,11 +823,11 @@
     .next-left {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .next-label {
-      font-size: 0.76rem;
+      font-size: clamp(0.72rem, 1vw, 0.84rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
@@ -827,9 +838,10 @@
     }
 
     .next-name {
-      font-size: clamp(1.45rem, 2.5vw, 2.1rem);
-      font-weight: 700;
+      font-size: clamp(1.55rem, min(2.8vw, 4.7vh), 2.5rem);
+      font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.08;
       display: flex;
       align-items: baseline;
       gap: 10px;
@@ -837,7 +849,8 @@
     }
 
     .next-sub {
-      font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+      font-size: clamp(0.9rem, min(1.4vw, 2.3vh), 1.18rem);
+      font-weight: 500;
       color: var(--banner-sub);
       font-variant-numeric: tabular-nums;
     }
@@ -847,20 +860,22 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
+      gap: 1px;
     }
 
     .next-countdown {
-      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-      font-weight: 700;
+      font-size: clamp(1.85rem, min(3.5vw, 5.8vh), 3rem);
+      font-weight: 800;
+      line-height: 1;
       color: var(--banner-fg);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       white-space: nowrap;
     }
 
     .next-countdown-sub {
-      font-size: 0.78rem;
+      font-size: clamp(0.74rem, 1vw, 0.86rem);
+      font-weight: 600;
       color: var(--banner-sub);
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -877,9 +892,9 @@
 
     .prayer-cols-head {
       display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr;
-      padding: 0 14px 6px;
-      font-size: 0.74rem;
+      grid-template-columns: 1.02fr 0.95fr 1.08fr;
+      padding: 0 12px 4px;
+      font-size: clamp(0.74rem, 1vw, 0.86rem);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.11em;
@@ -895,14 +910,14 @@
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
-      gap: clamp(4px, 0.7vh, 8px);
+      gap: clamp(3px, 0.55vh, 7px);
     }
 
     .prayer-row {
       display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr;
+      grid-template-columns: 1.02fr 0.95fr 1.08fr;
       align-items: center;
-      padding: clamp(8px, 1.25vh, 14px) 14px;
+      padding: clamp(6px, 1.05vh, 13px) 12px;
       border-radius: var(--radius-sm);
       background: var(--surface-row);
       border: 1px solid transparent;
@@ -911,46 +926,47 @@
     }
 
     .prayer-row.passed {
-      opacity: 0.48;
+      opacity: 0.6;
     }
 
     .prayer-row.sunrise-row {
-      padding-top: clamp(5px, 0.75vh, 8px);
-      padding-bottom: clamp(5px, 0.75vh, 8px);
+      padding-top: clamp(3px, 0.5vh, 6px);
+      padding-bottom: clamp(3px, 0.5vh, 6px);
       background: transparent;
       border-top: 1px dashed var(--border-subtle);
       border-bottom: 1px dashed var(--border-subtle);
       border-radius: 0;
-      opacity: 0.72;
+      opacity: 0.78;
     }
 
     .prayer-row.active {
       background: var(--card-highlight);
       border-color: var(--accent-border);
       opacity: 1;
-      box-shadow: inset 3.5px 0 0 var(--accent);
+      box-shadow: inset 4.5px 0 0 var(--accent);
     }
 
     .prayer-name-cell {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: clamp(1rem, 1.55vw, 1.3rem);
-      font-weight: 600;
+      gap: 7px;
+      font-size: clamp(1.22rem, min(2.25vw, 3.8vh), 2rem);
+      font-weight: 700;
       color: var(--text-primary);
+      white-space: nowrap;
     }
 
     .prayer-row.sunrise-row .prayer-name-cell {
-      font-size: clamp(0.88rem, 1.2vw, 1.02rem);
-      font-weight: 500;
+      font-size: clamp(0.98rem, min(1.65vw, 2.7vh), 1.35rem);
+      font-weight: 600;
       color: var(--text-secondary);
     }
 
     .prayer-tag {
-      font-size: 0.65rem;
-      font-weight: 700;
+      font-size: clamp(0.62rem, 0.85vw, 0.74rem);
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       padding: 2px 7px;
       border-radius: 999px;
       background: var(--accent);
@@ -959,33 +975,44 @@
 
     .prayer-adhan {
       text-align: right;
-      font-size: clamp(0.98rem, 1.5vw, 1.25rem);
-      font-weight: 500;
-      color: var(--text-secondary);
+      font-size: clamp(1.24rem, min(2.35vw, 4vh), 2.05rem);
+      font-weight: 600;
+      color: var(--text-strong);
+      white-space: nowrap;
     }
 
     .prayer-row.sunrise-row .prayer-adhan {
-      font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+      font-size: clamp(1rem, min(1.75vw, 2.8vh), 1.42rem);
+      color: var(--text-secondary);
     }
 
     .prayer-iqamah {
       text-align: right;
-      font-size: clamp(1.06rem, 1.65vw, 1.38rem);
-      font-weight: 700;
+      font-size: clamp(1.46rem, min(2.85vw, 4.7vh), 2.45rem);
+      font-weight: 800;
       color: var(--text-primary);
+      white-space: nowrap;
     }
 
     .prayer-row.active .prayer-iqamah {
       color: var(--accent);
     }
 
+    .t-ap {
+      font-size: 0.56em;
+      font-weight: 700;
+      opacity: 0.76;
+      margin-left: 3px;
+      letter-spacing: 0.02em;
+    }
+
     .prayer-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      padding-top: 2px;
+      line-height: 1.1;
     }
 
     /* ── SETTINGS MODAL ──────────────────────────────────────────── */
@@ -1323,33 +1350,36 @@
     <!-- LEFT COLUMN: CLOCK + WEATHER -->
     <div class="left-col">
       <section class="card clock-card">
-        <div class="top-controls">
-          <button class="icon-btn" id="btn-theme" title="Switch theme" aria-label="Switch theme">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
-            </svg>
-          </button>
-          <button class="icon-btn" id="btn-refresh" title="Refresh data" aria-label="Refresh data">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <polyline points="21 3 21 9 15 9" />
-            </svg>
-          </button>
-          <button class="icon-btn" id="btn-fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 3 21 3 21 9" />
-              <polyline points="9 21 3 21 3 15" />
-              <line x1="21" y1="3" x2="14" y2="10" />
-              <line x1="3" y1="21" x2="10" y2="14" />
-            </svg>
-          </button>
-          <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-          </button>
+        <div class="clock-top-row">
+          <div class="date-hijri" id="date-hijri"></div>
+          <div class="top-controls">
+            <button class="icon-btn" id="btn-theme" title="Switch theme" aria-label="Switch theme">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-refresh" title="Refresh data" aria-label="Refresh data">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div class="time-row">
@@ -1362,7 +1392,6 @@
 
         <div class="date-block">
           <div class="date-gregorian" id="date-gregorian">Loading date…</div>
-          <div class="date-hijri" id="date-hijri"></div>
         </div>
       </section>
 
@@ -1724,7 +1753,7 @@
             year: "numeric",
           });
           document.getElementById("date-hijri").textContent = formatHijri(now);
-          document.getElementById("label-zuhr").textContent = now.getDay() === 5 ? "Jumu‘ah / Dhuhr" : "Dhuhr";
+          document.getElementById("label-zuhr").textContent = now.getDay() === 5 ? "Jumu‘ah" : "Dhuhr";
         }
 
         // Night dim check (23:00 -> 05:30)
@@ -1884,6 +1913,17 @@
         return null;
       }
 
+      function setFormattedTimeCell(id, timeStr) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const m = /^(\d{1,2}:\d{2})\s*(AM|PM)$/i.exec(String(timeStr || "").trim());
+        if (m) {
+          el.innerHTML = `${m[1]}<span class="t-ap">${m[2].toUpperCase()}</span>`;
+        } else {
+          el.textContent = timeStr || "—";
+        }
+      }
+
       function updatePrayerDisplay(now) {
         if (!salahSchedule || !iqamahSchedule) return;
 
@@ -1904,7 +1944,7 @@
           : "IISC Calgary Schedule";
 
         // Fill table for today
-        document.getElementById("adhan-sunrise").textContent = todaySalah.sunrise || "—";
+        setFormattedTimeCell("adhan-sunrise", todaySalah.sunrise || "—");
 
         const resolvedToday = {};
         for (const p of PRAYER_KEYS) {
@@ -1916,8 +1956,8 @@
             adhanDate: parseClockOnDate(adhanStr, now),
             iqDate: parseClockOnDate(iqStr, now),
           };
-          document.getElementById(`adhan-${p.key}`).textContent = adhanStr;
-          document.getElementById(`iqamah-${p.key}`).textContent = iqStr;
+          setFormattedTimeCell(`adhan-${p.key}`, adhanStr);
+          setFormattedTimeCell(`iqamah-${p.key}`, iqStr);
         }
 
         // Determine next event (Adhan or Iqamah) across today & tomorrow
