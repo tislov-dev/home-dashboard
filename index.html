@@ -368,8 +368,8 @@
 
     .left-col {
       display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-      gap: clamp(8px, 1vw, 14px);
+      grid-template-rows: minmax(0, 1.24fr) auto minmax(0, 0.82fr);
+      gap: clamp(7px, 0.95vw, 14px);
       height: 100%;
       min-height: 0;
       overflow: hidden;
@@ -386,30 +386,32 @@
       overflow: hidden;
     }
 
-    /* ── CLOCK & DATE CARD ───────────────────────────────────────── */
-    .clock-card {
-      padding: clamp(10px, 1.5vh, 20px) clamp(14px, 1.6vw, 24px) clamp(10px, 1.5vh, 20px);
+    /* ── TOP-LEFT FORECAST CARD (NEXT 6 HOURS + 3-DAY OUTLOOK) ───── */
+    .forecast-card {
+      padding: clamp(8px, 1.1vh, 14px) clamp(12px, 1.4vw, 20px);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: clamp(4px, 0.7vh, 10px);
-      position: relative;
+      gap: clamp(5px, 0.8vh, 10px);
+      height: 100%;
+      min-height: 0;
     }
 
-    /* Compact 2x2 utility cluster in top-right corner so clock has zero wasted top bar */
+    .weather-header-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 0.8vw, 12px);
+    }
+
     .top-controls {
-      position: absolute;
-      top: clamp(8px, 1.1vh, 14px);
-      right: clamp(8px, 1vw, 14px);
-      display: grid;
-      grid-template-columns: repeat(2, auto);
+      display: flex;
+      align-items: center;
       gap: 4px;
-      z-index: 5;
+      flex-shrink: 0;
     }
 
     .icon-btn {
-      width: clamp(24px, 2.5vw, 32px);
-      height: clamp(24px, 2.5vw, 32px);
+      width: clamp(24px, 2.4vw, 31px);
+      height: clamp(24px, 2.4vw, 31px);
       border-radius: 8px;
       border: 1px solid var(--border-control);
       background: var(--surface-control);
@@ -429,17 +431,26 @@
       height: 14px;
     }
 
+    /* ── CLOCK & DATE CARD ───────────────────────────────────────── */
+    .clock-card {
+      padding: clamp(10px, 1.4vh, 18px) clamp(14px, 1.6vw, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(3px, 0.55vh, 8px);
+      position: relative;
+    }
+
     .time-row {
       display: flex;
       align-items: baseline;
       gap: clamp(6px, 0.85vw, 14px);
       line-height: 0.84;
       font-variant-numeric: tabular-nums;
-      padding-right: clamp(58px, 6.4vw, 82px);
     }
 
     .time-hm {
-      font-size: max(64px, min(12.2vw, 22vh));
+      font-size: max(66px, min(13.2vw, 22.8vh));
       font-weight: 800;
       letter-spacing: -0.05em;
       color: var(--text-primary);
@@ -462,7 +473,7 @@
     }
 
     .time-ampm {
-      font-size: max(20px, min(3vw, 5.6vh));
+      font-size: max(22px, min(3.2vw, 5.8vh));
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--accent);
@@ -470,7 +481,7 @@
     }
 
     .time-sec {
-      font-size: max(15px, min(2.05vw, 3.7vh));
+      font-size: max(15px, min(2.1vw, 3.8vh));
       font-weight: 700;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
@@ -487,7 +498,7 @@
     }
 
     .date-gregorian {
-      font-size: max(24px, min(3.1vw, 5.5vh));
+      font-size: max(24px, min(3.15vw, 5.5vh));
       font-weight: 800;
       color: var(--text-strong);
       letter-spacing: -0.025em;
@@ -495,13 +506,13 @@
       white-space: nowrap;
     }
 
-    /* ── WEATHER CARD & AMBIENT ANIMATIONS ───────────────────────── */
+    /* ── BOTTOM-LEFT CURRENT WEATHER CARD & AMBIENT ANIMATIONS ───── */
     .weather-card {
       position: relative;
-      padding: clamp(8px, 1.1vh, 14px) clamp(12px, 1.4vw, 20px);
+      padding: clamp(9px, 1.25vh, 16px) clamp(12px, 1.4vw, 20px);
       display: flex;
       flex-direction: column;
-      gap: clamp(6px, 0.9vh, 11px);
+      justify-content: center;
       height: 100%;
       min-height: 0;
     }
@@ -772,7 +783,7 @@
     }
 
     .weather-current {
-      flex: 1.05;
+      flex: 1;
       min-height: 0;
       display: grid;
       grid-template-columns: auto 1fr;
@@ -787,8 +798,8 @@
     }
 
     .weather-icon-lg {
-      width: max(50px, min(6.4vw, 11.5vh));
-      height: max(50px, min(6.4vw, 11.5vh));
+      width: max(54px, min(6.8vw, 12.2vh));
+      height: max(54px, min(6.8vw, 12.2vh));
       flex-shrink: 0;
     }
 
@@ -799,7 +810,7 @@
     }
 
     .weather-temp {
-      font-size: max(50px, min(7.6vw, 13.8vh));
+      font-size: max(52px, min(8vw, 14.5vh));
       font-weight: 800;
       line-height: 0.9;
       letter-spacing: -0.045em;
@@ -807,7 +818,7 @@
     }
 
     .weather-desc {
-      font-size: max(14px, min(1.75vw, 3.1vh));
+      font-size: max(14px, min(1.8vw, 3.2vh));
       font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -816,9 +827,9 @@
     .weather-metrics {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
       gap: clamp(5px, 0.75vh, 10px) clamp(6px, 0.75vw, 10px);
       height: 100%;
-      align-content: center;
     }
 
     .metric {
@@ -843,7 +854,7 @@
     }
 
     .metric-value {
-      font-size: max(17px, min(2.25vw, 4.1vh));
+      font-size: max(18px, min(2.3vw, 4.2vh));
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
@@ -853,13 +864,11 @@
 
     /* Next 6 Hours Strip */
     .hourly-block {
-      flex: 1.25;
+      flex: 1.35;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: clamp(4px, 0.55vh, 7px);
-      padding-top: clamp(6px, 0.85vh, 10px);
-      border-top: 1px solid var(--border-subtle);
+      gap: clamp(3px, 0.45vh, 6px);
     }
 
     .sub-eyebrow {
@@ -883,18 +892,18 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: clamp(4px, 0.7vh, 10px) 2px;
+      padding: clamp(4px, 0.6vh, 9px) 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-evenly;
-      gap: 1px;
+      gap: 2px;
       font-variant-numeric: tabular-nums;
       min-height: 0;
     }
 
     .hourly-time {
-      font-size: max(13px, min(1.48vw, 2.65vh));
+      font-size: max(12px, min(1.42vw, 2.5vh));
       font-weight: 800;
       color: var(--text-strong);
       white-space: nowrap;
@@ -902,19 +911,19 @@
     }
 
     .hourly-icon {
-      width: max(28px, min(3.5vw, 6vh));
-      height: max(28px, min(3.5vw, 6vh));
+      width: max(24px, min(3vw, 5.1vh));
+      height: max(24px, min(3vw, 5.1vh));
     }
 
     .hourly-temp {
-      font-size: max(19px, min(2.4vw, 4.3vh));
+      font-size: max(18px, min(2.3vw, 4.1vh));
       font-weight: 900;
       color: var(--text-primary);
       line-height: 1;
     }
 
     .hourly-precip {
-      font-size: max(11px, min(1.2vw, 2.15vh));
+      font-size: max(10px, min(1.15vw, 2vh));
       font-weight: 700;
       color: var(--text-muted);
       line-height: 1;
@@ -925,12 +934,12 @@
     }
 
     .forecast-strip {
-      flex: 0.62;
+      flex: 0.72;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(5px, 0.6vw, 9px);
-      padding-top: clamp(6px, 0.8vh, 10px);
+      padding-top: clamp(5px, 0.7vh, 9px);
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -1608,7 +1617,7 @@
         min-height: 100vh;
       }
       .left-col {
-        grid-template-rows: auto auto;
+        grid-template-rows: auto auto auto;
       }
       .time-hm {
         font-size: clamp(3.8rem, 17vw, 6.2rem);
@@ -1635,38 +1644,57 @@
   <div class="theme-toast" id="theme-toast" role="status" aria-live="polite"></div>
 
   <main class="dashboard">
-    <!-- LEFT COLUMN: CLOCK + WEATHER -->
+    <!-- LEFT COLUMN: FORECAST (TOP) → TIME & DATE (MIDDLE) → CURRENT WEATHER (BOTTOM) -->
     <div class="left-col">
-      <section class="card clock-card">
-        <div class="top-controls">
-          <button class="icon-btn" id="btn-theme" title="Switch theme" aria-label="Switch theme">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
-            </svg>
-          </button>
-          <button class="icon-btn" id="btn-refresh" title="Refresh data" aria-label="Refresh data">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <polyline points="21 3 21 9 15 9" />
-            </svg>
-          </button>
-          <button class="icon-btn" id="btn-fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 3 21 3 21 9" />
-              <polyline points="9 21 3 21 3 15" />
-              <line x1="21" y1="3" x2="14" y2="10" />
-              <line x1="3" y1="21" x2="10" y2="14" />
-            </svg>
-          </button>
-          <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-          </button>
+      <section class="card forecast-card">
+        <div class="weather-header">
+          <div class="section-eyebrow" id="weather-city-label">Weather · Calgary</div>
+          <div class="weather-header-right">
+            <div class="weather-updated" id="weather-updated">Updating…</div>
+            <div class="top-controls">
+              <button class="icon-btn" id="btn-theme" title="Switch theme" aria-label="Switch theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="btn-refresh" title="Refresh data" aria-label="Refresh data">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <polyline points="21 3 21 9 15 9" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="btn-fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              </button>
+              <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
 
+        <div class="hourly-block">
+          <div class="sub-eyebrow">Next 6 Hours</div>
+          <div class="hourly-strip" id="hourly-strip">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="forecast-strip" id="forecast-strip">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <section class="card clock-card">
         <div class="time-row">
           <div class="time-hm" id="clock-hm">12<span class="time-colon">:</span>00</div>
           <div class="time-side">
@@ -1682,11 +1710,6 @@
 
       <section class="card weather-card">
         <div class="weather-fx" id="weather-fx" aria-hidden="true"></div>
-        <div class="weather-header">
-          <div class="section-eyebrow" id="weather-city-label">Weather · Calgary</div>
-          <div class="weather-updated" id="weather-updated">Updating…</div>
-        </div>
-
         <div class="weather-current">
           <div class="weather-main">
             <div class="weather-icon-lg" id="weather-icon"></div>
@@ -1715,21 +1738,10 @@
             </div>
           </div>
         </div>
-
-        <div class="hourly-block">
-          <div class="sub-eyebrow">Next 6 Hours</div>
-          <div class="hourly-strip" id="hourly-strip">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <div class="forecast-strip" id="forecast-strip">
-          <!-- Populated dynamically -->
-        </div>
       </section>
     </div>
 
-    <!-- RIGHT COLUMN: PRAYER TIMES (IQAMAH.CA) -->
+    <!-- RIGHT COLUMN: PRAYER TIMETABLE (TOP) → NEXT PRAYER BANNER (BOTTOM) -->
     <section class="card prayer-card">
       <div class="prayer-header">
         <div class="section-eyebrow">Prayer Timings</div>
@@ -1739,18 +1751,6 @@
             <span class="status-dot cached" id="iqamah-dot"></span>
             <span id="iqamah-status">iqamah.ca</span>
           </div>
-        </div>
-      </div>
-
-      <div class="next-prayer-banner" id="next-banner">
-        <div class="next-left">
-          <div class="next-label" id="next-label">Next Prayer</div>
-          <div class="next-name" id="next-name">—</div>
-          <div class="next-sub" id="next-sub">Loading schedule…</div>
-        </div>
-        <div class="next-right">
-          <div class="next-countdown" id="next-countdown">--:--</div>
-          <div class="next-countdown-sub" id="next-countdown-sub">remaining</div>
         </div>
       </div>
 
@@ -1797,6 +1797,18 @@
             <div class="prayer-adhan" id="adhan-isha">--:--</div>
             <div class="prayer-iqamah" id="iqamah-isha">--:--</div>
           </div>
+        </div>
+      </div>
+
+      <div class="next-prayer-banner" id="next-banner">
+        <div class="next-left">
+          <div class="next-label" id="next-label">Next Prayer</div>
+          <div class="next-name" id="next-name">—</div>
+          <div class="next-sub" id="next-sub">Loading schedule…</div>
+        </div>
+        <div class="next-right">
+          <div class="next-countdown" id="next-countdown">--:--</div>
+          <div class="next-countdown-sub" id="next-countdown-sub">remaining</div>
         </div>
       </div>
 

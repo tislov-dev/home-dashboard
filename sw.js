@@ -1,4 +1,4 @@
-const CACHE_NAME = "home-dashboard-shell-v6";
+const CACHE_NAME = "home-dashboard-shell-v7";
 const SHELL_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
