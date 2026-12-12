@@ -57,9 +57,9 @@
       --monthly-bg: #101826;
       --monthly-scroll-bg: rgba(8, 12, 19, 0.55);
       --monthly-head-bg: #141f31;
-      --radius: 22px;
-      --radius-sm: 13px;
-      --gap: clamp(10px, 1.25vw, 18px);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --gap: clamp(8px, 1.1vw, 18px);
       /* Weather SVG tokens */
       --wx-sun: #f7c948;
       --wx-moon: #e6c873;
@@ -350,14 +350,14 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Main grid: optimized for Tab S6 Lite 5:3 landscape (2000x1200) */
+    /* Main grid: tuned for horizontal (landscape) Tab S6 Lite wall/desk distance viewing */
     .dashboard {
       display: grid;
-      grid-template-columns: 1.06fr 1.08fr;
+      grid-template-columns: 0.92fr 1.08fr;
       gap: var(--gap);
       width: 100vw;
       height: 100vh;
-      padding: clamp(10px, 1.3vw, 22px);
+      padding: clamp(8px, 1.15vh, 18px) clamp(8px, 1.15vw, 18px);
       position: relative;
       z-index: 1;
     }
@@ -380,11 +380,11 @@
 
     /* ── CLOCK & DATE CARD ───────────────────────────────────────── */
     .clock-card {
-      padding: clamp(12px, 1.8vh, 24px) clamp(18px, 2.2vw, 30px) clamp(14px, 2vh, 26px);
+      padding: clamp(10px, 1.5vh, 22px) clamp(14px, 1.8vw, 28px) clamp(12px, 1.8vh, 24px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(4px, 0.8vh, 10px);
+      gap: clamp(4px, 0.7vh, 10px);
       position: relative;
     }
 
@@ -392,8 +392,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      min-height: 32px;
+      gap: 8px;
+      min-height: 30px;
     }
 
     .top-controls {
@@ -404,8 +404,8 @@
     }
 
     .icon-btn {
-      width: 32px;
-      height: 32px;
+      width: clamp(28px, 3vw, 38px);
+      height: clamp(28px, 3vw, 38px);
       border-radius: 9px;
       border: 1px solid var(--border-control);
       background: var(--surface-control);
@@ -428,23 +428,23 @@
     .time-row {
       display: flex;
       align-items: baseline;
-      gap: clamp(8px, 1.1vw, 16px);
-      line-height: 0.88;
+      gap: clamp(6px, 0.9vw, 16px);
+      line-height: 0.85;
       font-variant-numeric: tabular-nums;
       padding: clamp(2px, 0.4vh, 6px) 0;
     }
 
     .time-hm {
-      font-size: clamp(5rem, min(12vw, 20.5vh), 10.2rem);
+      font-size: max(68px, min(13vw, 24.5vh));
       font-weight: 800;
-      letter-spacing: -0.045em;
+      letter-spacing: -0.05em;
       color: var(--text-primary);
       white-space: nowrap;
     }
 
     .time-colon {
       display: inline-block;
-      margin: 0 0.015em;
+      margin: 0 0.01em;
       opacity: 0.88;
     }
 
@@ -453,21 +453,21 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: flex-end;
-      gap: 3px;
-      padding-bottom: clamp(4px, 0.7vh, 10px);
+      gap: clamp(2px, 0.4vh, 6px);
+      padding-bottom: clamp(4px, 0.7vh, 12px);
     }
 
     .time-ampm {
-      font-size: clamp(1.7rem, min(3vw, 5.2vh), 2.9rem);
+      font-size: max(22px, min(3.3vw, 6.2vh));
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--accent);
       line-height: 1;
     }
 
     .time-sec {
-      font-size: clamp(1.2rem, min(2vw, 3.4vh), 1.9rem);
-      font-weight: 600;
+      font-size: max(16px, min(2.2vw, 4vh));
+      font-weight: 700;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
       line-height: 1;
@@ -477,27 +477,27 @@
     }
 
     .date-block {
-      margin-top: clamp(2px, 0.5vh, 8px);
+      margin-top: clamp(2px, 0.4vh, 6px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 14px;
+      gap: 6px 12px;
     }
 
     .date-gregorian {
-      font-size: clamp(1.1rem, min(1.9vw, 3.2vh), 1.7rem);
-      font-weight: 600;
+      font-size: max(16px, min(2.15vw, 3.8vh));
+      font-weight: 700;
       color: var(--text-strong);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .date-hijri {
-      font-size: clamp(0.84rem, min(1.3vw, 2.2vh), 1.12rem);
+      font-size: max(12px, min(1.3vw, 2.3vh));
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      padding: 3px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -507,11 +507,11 @@
 
     /* ── WEATHER CARD ────────────────────────────────────────────── */
     .weather-card {
-      padding: clamp(11px, 1.5vh, 20px) clamp(16px, 2vw, 26px);
+      padding: clamp(10px, 1.5vh, 20px) clamp(14px, 1.8vw, 26px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(6px, 0.9vh, 11px);
+      gap: clamp(5px, 0.8vh, 11px);
       min-height: 0;
     }
 
@@ -519,19 +519,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .section-eyebrow {
-      font-size: clamp(0.74rem, 1vw, 0.88rem);
+      font-size: max(11px, min(1.15vw, 2vh));
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.11em;
       color: var(--text-muted);
     }
 
     .weather-updated {
-      font-size: 0.76rem;
+      font-size: max(11px, min(1vw, 1.8vh));
       color: var(--text-muted);
     }
 
@@ -539,45 +539,46 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .weather-main {
       display: flex;
       align-items: center;
-      gap: clamp(10px, 1.3vw, 18px);
+      gap: clamp(8px, 1.1vw, 18px);
     }
 
     .weather-icon-lg {
-      width: clamp(48px, min(6vw, 8.8vh), 76px);
-      height: clamp(48px, min(6vw, 8.8vh), 76px);
+      width: max(48px, min(6.4vw, 11.5vh));
+      height: max(48px, min(6.4vw, 11.5vh));
       flex-shrink: 0;
     }
 
     .weather-temp-wrap {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: clamp(2px, 0.35vh, 5px);
     }
 
     .weather-temp {
-      font-size: clamp(2.2rem, min(4.4vw, 6.6vh), 3.8rem);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
+      font-size: max(48px, min(7.6vw, 14vh));
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
       font-variant-numeric: tabular-nums;
     }
 
     .weather-desc {
-      font-size: clamp(0.9rem, min(1.35vw, 2.2vh), 1.18rem);
-      font-weight: 500;
+      font-size: max(13px, min(1.65vw, 3vh));
+      font-weight: 600;
       color: var(--text-secondary);
+      white-space: nowrap;
     }
 
     .weather-metrics {
       display: grid;
-      grid-template-columns: repeat(2, minmax(82px, auto));
-      gap: clamp(4px, 0.6vh, 8px) clamp(12px, 1.4vw, 20px);
+      grid-template-columns: repeat(2, auto);
+      gap: clamp(4px, 0.7vh, 10px) clamp(8px, 1.1vw, 18px);
     }
 
     .metric {
@@ -587,30 +588,32 @@
     }
 
     .metric-label {
-      font-size: 0.68rem;
+      font-size: max(10px, min(0.9vw, 1.6vh));
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
     .metric-value {
-      font-size: clamp(0.9rem, min(1.3vw, 2.1vh), 1.14rem);
-      font-weight: 600;
+      font-size: max(13px, min(1.55vw, 2.8vh));
+      font-weight: 700;
       color: var(--text-strong);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     /* Next 6 Hours Strip */
     .hourly-block {
       display: flex;
       flex-direction: column;
-      gap: clamp(4px, 0.6vh, 7px);
+      gap: clamp(4px, 0.55vh, 7px);
       padding-top: clamp(6px, 0.9vh, 10px);
       border-top: 1px solid var(--border-subtle);
     }
 
     .sub-eyebrow {
-      font-size: 0.68rem;
+      font-size: max(10px, min(0.95vw, 1.65vh));
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.11em;
@@ -620,52 +623,52 @@
     .hourly-strip {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(5px, 0.65vw, 9px);
+      gap: clamp(4px, 0.6vw, 9px);
     }
 
     .hourly-item {
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: clamp(5px, 0.7vh, 8px) 3px;
+      padding: clamp(5px, 0.8vh, 10px) 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(1px, 0.3vh, 4px);
+      gap: clamp(1px, 0.35vh, 4px);
       font-variant-numeric: tabular-nums;
     }
 
     .hourly-time {
-      font-size: clamp(0.7rem, 0.9vw, 0.82rem);
-      font-weight: 600;
+      font-size: max(11px, min(1.2vw, 2.15vh));
+      font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
     }
 
     .hourly-icon {
-      width: clamp(22px, min(2.5vw, 3.6vh), 32px);
-      height: clamp(22px, min(2.5vw, 3.6vh), 32px);
+      width: max(24px, min(3.1vw, 5.2vh));
+      height: max(24px, min(3.1vw, 5.2vh));
     }
 
     .hourly-temp {
-      font-size: clamp(0.88rem, 1.2vw, 1.05rem);
-      font-weight: 700;
+      font-size: max(15px, min(1.8vw, 3.2vh));
+      font-weight: 800;
       color: var(--text-primary);
     }
 
     .hourly-precip {
-      font-size: 0.68rem;
+      font-size: max(10px, min(1.05vw, 1.85vh));
       color: var(--text-muted);
     }
     .hourly-precip.likely {
       color: var(--precip-color);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .forecast-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(6px, 0.8vw, 12px);
+      gap: clamp(5px, 0.7vw, 10px);
       padding-top: clamp(6px, 0.9vh, 10px);
       border-top: 1px solid var(--border-subtle);
     }
@@ -674,40 +677,44 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: clamp(5px, 0.7vh, 9px) clamp(8px, 1vw, 12px);
+      padding: clamp(5px, 0.75vh, 9px) clamp(7px, 0.9vw, 12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .forecast-left {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 1px;
+      min-width: 0;
     }
 
     .forecast-name {
-      font-size: clamp(0.84rem, 1.15vw, 0.98rem);
-      font-weight: 600;
+      font-size: max(12px, min(1.25vw, 2.2vh));
+      font-weight: 700;
       color: var(--text-strong);
+      white-space: nowrap;
     }
 
     .forecast-rain {
-      font-size: 0.76rem;
+      font-size: max(10px, min(1vw, 1.75vh));
       color: var(--precip-color);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .forecast-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .forecast-icon {
-      width: clamp(28px, 3vw, 36px);
-      height: clamp(28px, 3vw, 36px);
+      width: max(24px, min(2.7vw, 4.4vh));
+      height: max(24px, min(2.7vw, 4.4vh));
       flex-shrink: 0;
     }
 
@@ -716,27 +723,28 @@
       flex-direction: column;
       align-items: flex-end;
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
+      line-height: 1.1;
     }
 
     .forecast-hi {
-      font-size: clamp(0.92rem, 1.25vw, 1.06rem);
-      font-weight: 700;
+      font-size: max(13px, min(1.4vw, 2.5vh));
+      font-weight: 800;
       color: var(--text-primary);
     }
 
     .forecast-lo {
-      font-size: clamp(0.8rem, 1.05vw, 0.9rem);
+      font-size: max(11px, min(1.15vw, 2vh));
+      font-weight: 600;
       color: var(--text-muted);
     }
 
     /* ── PRAYER CARD (RIGHT COLUMN) ──────────────────────────────── */
     .prayer-card {
-      padding: clamp(12px, 1.7vh, 22px) clamp(14px, 1.8vw, 24px);
+      padding: clamp(10px, 1.5vh, 20px) clamp(14px, 1.6vw, 24px);
       display: flex;
       flex-direction: column;
       min-height: 0;
-      gap: clamp(8px, 1.1vh, 14px);
+      gap: clamp(6px, 1vh, 13px);
     }
 
     .prayer-header {
@@ -806,7 +814,7 @@
       background: var(--banner-bg);
       border: var(--card-border-width) solid var(--banner-border);
       border-radius: var(--radius-sm);
-      padding: clamp(10px, 1.4vh, 16px) clamp(14px, 1.8vw, 20px);
+      padding: clamp(9px, 1.35vh, 16px) clamp(14px, 1.6vw, 22px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -827,7 +835,7 @@
     }
 
     .next-label {
-      font-size: clamp(0.72rem, 1vw, 0.84rem);
+      font-size: max(11px, min(1.15vw, 2vh));
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.12em;
@@ -838,10 +846,10 @@
     }
 
     .next-name {
-      font-size: clamp(1.55rem, min(2.8vw, 4.7vh), 2.5rem);
+      font-size: max(24px, min(3.2vw, 5.8vh));
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.08;
+      letter-spacing: -0.025em;
+      line-height: 1.02;
       display: flex;
       align-items: baseline;
       gap: 10px;
@@ -849,10 +857,13 @@
     }
 
     .next-sub {
-      font-size: clamp(0.9rem, min(1.4vw, 2.3vh), 1.18rem);
-      font-weight: 500;
+      font-size: max(12px, min(1.3vw, 2.2vh));
+      font-weight: 600;
       color: var(--banner-sub);
       font-variant-numeric: tabular-nums;
+    }
+    .next-sub:empty {
+      display: none;
     }
 
     .next-right {
@@ -864,18 +875,18 @@
     }
 
     .next-countdown {
-      font-size: clamp(1.85rem, min(3.5vw, 5.8vh), 3rem);
-      font-weight: 800;
-      line-height: 1;
+      font-size: max(28px, min(3.9vw, 6.9vh));
+      font-weight: 900;
+      line-height: 0.98;
       color: var(--banner-fg);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
       white-space: nowrap;
     }
 
     .next-countdown-sub {
-      font-size: clamp(0.74rem, 1vw, 0.86rem);
-      font-weight: 600;
+      font-size: max(11px, min(1.1vw, 1.9vh));
+      font-weight: 700;
       color: var(--banner-sub);
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -887,14 +898,13 @@
       flex-direction: column;
       flex: 1;
       min-height: 0;
-      justify-content: space-between;
     }
 
     .prayer-cols-head {
       display: grid;
-      grid-template-columns: 1.02fr 0.95fr 1.08fr;
-      padding: 0 12px 4px;
-      font-size: clamp(0.74rem, 1vw, 0.86rem);
+      grid-template-columns: 1.08fr 0.92fr 1.12fr;
+      padding: 0 12px clamp(4px, 0.6vh, 8px);
+      font-size: max(11px, min(1.15vw, 2vh));
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.11em;
@@ -908,16 +918,17 @@
     .prayer-rows {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       flex: 1;
-      gap: clamp(3px, 0.55vh, 7px);
+      min-height: 0;
+      gap: clamp(4px, 0.7vh, 9px);
     }
 
     .prayer-row {
+      flex: 1;
       display: grid;
-      grid-template-columns: 1.02fr 0.95fr 1.08fr;
+      grid-template-columns: 1.08fr 0.92fr 1.12fr;
       align-items: center;
-      padding: clamp(6px, 1.05vh, 13px) 12px;
+      padding: clamp(4px, 0.7vh, 12px) 12px;
       border-radius: var(--radius-sm);
       background: var(--surface-row);
       border: 1px solid transparent;
@@ -926,47 +937,48 @@
     }
 
     .prayer-row.passed {
-      opacity: 0.6;
+      opacity: 0.62;
     }
 
     .prayer-row.sunrise-row {
-      padding-top: clamp(3px, 0.5vh, 6px);
-      padding-bottom: clamp(3px, 0.5vh, 6px);
+      flex: 0 0 auto;
+      padding: clamp(3px, 0.55vh, 7px) 12px;
       background: transparent;
       border-top: 1px dashed var(--border-subtle);
       border-bottom: 1px dashed var(--border-subtle);
       border-radius: 0;
-      opacity: 0.78;
+      opacity: 0.82;
     }
 
     .prayer-row.active {
       background: var(--card-highlight);
       border-color: var(--accent-border);
       opacity: 1;
-      box-shadow: inset 4.5px 0 0 var(--accent);
+      box-shadow: inset 5px 0 0 var(--accent);
     }
 
     .prayer-name-cell {
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: clamp(1.22rem, min(2.25vw, 3.8vh), 2rem);
-      font-weight: 700;
+      font-size: max(20px, min(2.9vw, 5.2vh));
+      font-weight: 800;
       color: var(--text-primary);
       white-space: nowrap;
+      line-height: 1;
     }
 
     .prayer-row.sunrise-row .prayer-name-cell {
-      font-size: clamp(0.98rem, min(1.65vw, 2.7vh), 1.35rem);
+      font-size: max(14px, min(1.75vw, 3.1vh));
       font-weight: 600;
       color: var(--text-secondary);
     }
 
     .prayer-tag {
-      font-size: clamp(0.62rem, 0.85vw, 0.74rem);
+      font-size: max(9px, min(0.85vw, 1.5vh));
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       padding: 2px 7px;
       border-radius: 999px;
       background: var(--accent);
@@ -975,23 +987,27 @@
 
     .prayer-adhan {
       text-align: right;
-      font-size: clamp(1.24rem, min(2.35vw, 4vh), 2.05rem);
-      font-weight: 600;
+      font-size: max(21px, min(3.1vw, 5.6vh));
+      font-weight: 700;
       color: var(--text-strong);
       white-space: nowrap;
+      line-height: 1;
     }
 
     .prayer-row.sunrise-row .prayer-adhan {
-      font-size: clamp(1rem, min(1.75vw, 2.8vh), 1.42rem);
+      font-size: max(15px, min(1.9vw, 3.3vh));
+      font-weight: 600;
       color: var(--text-secondary);
     }
 
     .prayer-iqamah {
       text-align: right;
-      font-size: clamp(1.46rem, min(2.85vw, 4.7vh), 2.45rem);
-      font-weight: 800;
+      font-size: max(26px, min(3.85vw, 7vh));
+      font-weight: 900;
       color: var(--text-primary);
       white-space: nowrap;
+      line-height: 1;
+      letter-spacing: -0.02em;
     }
 
     .prayer-row.active .prayer-iqamah {
@@ -999,20 +1015,15 @@
     }
 
     .t-ap {
-      font-size: 0.56em;
+      font-size: 0.48em;
       font-weight: 700;
-      opacity: 0.76;
-      margin-left: 3px;
-      letter-spacing: 0.02em;
+      opacity: 0.78;
+      margin-left: 2px;
+      letter-spacing: 0.01em;
     }
 
     .prayer-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      line-height: 1.1;
+      display: none;
     }
 
     /* ── SETTINGS MODAL ──────────────────────────────────────────── */
@@ -2045,8 +2056,9 @@
             ? "Iqamah Starting Soon"
             : (nextInfo.isTomorrow ? "Next Prayer · Tomorrow" : "Next Prayer");
           document.getElementById("next-name").textContent = nextInfo.name;
-          document.getElementById("next-sub").textContent =
-            `Adhan ${nextInfo.adhanStr}  ·  Iqamah ${nextInfo.iqStr}`;
+          document.getElementById("next-sub").textContent = nextInfo.isTomorrow
+            ? `Adhan ${nextInfo.adhanStr} · Iqamah ${nextInfo.iqStr}`
+            : "";
           document.getElementById("next-countdown").textContent = formatCountdown(diff);
           document.getElementById("next-countdown-sub").textContent =
             nextInfo.waitingForIqamah ? "until iqamah" : "until adhan";
@@ -2137,7 +2149,7 @@
         document.getElementById("weather-desc").textContent = desc;
         document.getElementById("metric-feels").textContent = formatTemp(cur.apparent_temperature);
         document.getElementById("metric-hilo").textContent =
-          `${formatTemp(daily.temperature_2m_max[0])} / ${formatTemp(daily.temperature_2m_min[0])}`;
+          `${formatTemp(daily.temperature_2m_max[0])}/${formatTemp(daily.temperature_2m_min[0])}`;
 
         const windVal = settings.unit === "F"
           ? `${Math.round(cur.wind_speed_10m * 0.621371)} mph`
