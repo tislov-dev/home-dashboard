@@ -2259,32 +2259,26 @@
           setFormattedTimeCell(`iqamah-${p.key}`, iqStr);
         }
 
-        // Determine next event (Adhan or Iqamah) across today & tomorrow
+        // Determine next upcoming Adhan across today & tomorrow
         let activeKey = null;
         let nextInfo = null;
 
         for (const p of PRAYER_KEYS) {
           const item = resolvedToday[p.key];
-          const adhanFuture = item.adhanDate && item.adhanDate > now;
-          const iqFuture = item.iqDate && item.iqDate > now;
-
-          if (adhanFuture || iqFuture) {
+          if (item.adhanDate && item.adhanDate > now) {
             activeKey = p.key;
-            const waitingForIqamah = !adhanFuture && iqFuture;
-            const targetDate = waitingForIqamah ? item.iqDate : (item.adhanDate || item.iqDate);
             nextInfo = {
               name: (p.key === "zuhr" && now.getDay() === 5) ? "Jumu‘ah / Dhuhr" : p.name,
               adhanStr: item.adhanStr,
               iqStr: item.iqStr,
-              targetDate,
-              waitingForIqamah,
+              targetDate: item.adhanDate,
               isTomorrow: false,
             };
             break;
           }
         }
 
-        // After Isha Iqamah -> look up tomorrow's Fajr
+        // After Isha Adhan -> look up tomorrow's Fajr Adhan
         if (!nextInfo) {
           const tomorrow = addDays(now, 1);
           const tData = lookupScheduleForIso(toIsoDate(tomorrow));
@@ -2297,7 +2291,6 @@
               adhanStr,
               iqStr,
               targetDate: adhanDate,
-              waitingForIqamah: false,
               isTomorrow: true,
             };
           }
@@ -2314,8 +2307,7 @@
           const row = document.querySelector(`[data-prayer="${p.key}"]`);
           if (!row) continue;
           const item = resolvedToday[p.key];
-          const endDate = item.iqDate || item.adhanDate;
-          const isPassed = Boolean(endDate && endDate <= now);
+          const isPassed = Boolean(item.adhanDate && item.adhanDate <= now);
           const isActive = p.key === activeKey;
 
           row.classList.toggle("active", isActive);
@@ -2329,27 +2321,26 @@
               tag.className = "prayer-tag";
               nameCell.appendChild(tag);
             }
-            tag.textContent = nextInfo && nextInfo.waitingForIqamah ? "Iqamah" : "Next";
+            tag.textContent = "Next";
           } else if (tag) {
             tag.remove();
           }
         }
 
-        // Render next-prayer banner
+        // Render next-prayer banner (always counts down to next Adhan)
         const banner = document.getElementById("next-banner");
         if (nextInfo && nextInfo.targetDate) {
           const diff = nextInfo.targetDate - now;
-          banner.classList.toggle("iqamah-soon", nextInfo.waitingForIqamah);
-          document.getElementById("next-label").textContent = nextInfo.waitingForIqamah
-            ? "Iqamah Starting Soon"
-            : (nextInfo.isTomorrow ? "Next Prayer · Tomorrow" : "Next Prayer");
+          banner.classList.remove("iqamah-soon");
+          document.getElementById("next-label").textContent = nextInfo.isTomorrow
+            ? "Next Prayer · Tomorrow"
+            : "Next Prayer";
           document.getElementById("next-name").textContent = nextInfo.name;
           document.getElementById("next-sub").textContent = nextInfo.isTomorrow
             ? `Adhan ${nextInfo.adhanStr} · Iqamah ${nextInfo.iqStr}`
             : "";
           document.getElementById("next-countdown").textContent = formatCountdown(diff);
-          document.getElementById("next-countdown-sub").textContent =
-            nextInfo.waitingForIqamah ? "until iqamah" : "until adhan";
+          document.getElementById("next-countdown-sub").textContent = "until adhan";
         }
       }
 
