@@ -34,7 +34,7 @@ HSTS, `nosniff`, `Referrer-Policy` and `Permissions-Policy`. The page only talks
 
 1. `npm install`
 2. Create the Access application first: Zero Trust > Access > Applications > Add > Self-hosted, for the
-   hostname you will use (for example `dashboard.yourdomain.com`). Add an Allow policy for your email
+   hostname you will use (or enable Access on the workers.dev URL from the Worker's Settings > Domains & Routes). Add an Allow policy for your email
    (One-time PIN login works without any identity provider). Set the session duration long enough for the
    tablet, for example 1 month.
 3. Copy the application's **AUD tag** and your team domain into `wrangler.jsonc` under `vars`

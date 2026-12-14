@@ -10,12 +10,12 @@
     // Access token check and security headers always apply.
     "run_worker_first": true
   },
-  // Keep the dashboard off the public *.workers.dev and preview URLs. Serve it
-  // only from a custom domain that has a Cloudflare Access application in front.
-  "workers_dev": false,
-  "preview_urls": false,
-  // Fill in once the Access application exists (see README):
+  // Served on <name>.<subdomain>.workers.dev with Cloudflare Access enabled on
+  // it (Worker > Settings > Domains & Routes > Enable Cloudflare Access).
+  // Preview URLs stay off. To move to your own domain later, add a route here:
   // "routes": [{ "pattern": "dashboard.example.com", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false,
   "vars": {
     // https://<team-name>.cloudflareaccess.com
     "TEAM_DOMAIN": "",
