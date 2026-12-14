@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "home-dashboard",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public/",
+    "binding": "ASSETS",
+    // Every request, including static files, goes through the Worker so the
+    // Access token check and security headers always apply.
+    "run_worker_first": true
+  },
+  // Served on <name>.<subdomain>.workers.dev with Cloudflare Access enabled on
+  // it (Worker > Settings > Domains & Routes > Enable Cloudflare Access).
+  // Preview URLs stay off. To move to your own domain later, add a route here:
+  // "routes": [{ "pattern": "dashboard.example.com", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    // Not secrets: the team domain and the Access application's AUD tag
+    // (Worker > Access > Application values).
+    "TEAM_DOMAIN": "https://yellow-sea-98c3.cloudflareaccess.com",
+    "ACCESS_AUD": "95c8f7f878dd4c0bded46aff14a14bd38bbe7bf18638b1646d2be609332fbccb"
+  },
+  "observability": { "enabled": true }
+}

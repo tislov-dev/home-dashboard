@@ -1,5 +1,5 @@
-const CACHE_NAME = "home-dashboard-shell-v9";
-const SHELL_ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "home-dashboard-shell-v10";
+const SHELL_ASSETS = ["./", "./index.html", "./app.js", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -17,13 +17,16 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-first for same-origin shell files so GitHub Pages updates apply immediately,
+// Network-first for same-origin shell files so deploys apply immediately,
 // falling back to cache if the tablet restarts while Wi-Fi is down.
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // API data and Cloudflare Access endpoints are never cached here; the page keeps
+  // its own offline copy of prayer and weather data.
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/cdn-cgi/")) return;
 
   event.respondWith(
     fetch(req)
