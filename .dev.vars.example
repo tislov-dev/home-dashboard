@@ -1,0 +1,2 @@
+# Copy to .dev.vars for `npm run dev`. Only honoured on localhost.
+ACCESS_DEV_BYPASS=true

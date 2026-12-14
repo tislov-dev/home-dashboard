@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "home-dashboard",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public/",
+    "binding": "ASSETS",
+    // Every request, including static files, goes through the Worker so the
+    // Access token check and security headers always apply.
+    "run_worker_first": true
+  },
+  // Keep the dashboard off the public *.workers.dev and preview URLs. Serve it
+  // only from a custom domain that has a Cloudflare Access application in front.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Fill in once the Access application exists (see README):
+  // "routes": [{ "pattern": "dashboard.example.com", "custom_domain": true }],
+  "vars": {
+    // https://<team-name>.cloudflareaccess.com
+    "TEAM_DOMAIN": "",
+    // Application Audience (AUD) tag from Zero Trust > Access > Applications
+    "ACCESS_AUD": ""
+  },
+  "observability": { "enabled": true }
+}
