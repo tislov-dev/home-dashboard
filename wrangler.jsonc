@@ -17,10 +17,10 @@
   "workers_dev": true,
   "preview_urls": false,
   "vars": {
-    // https://<team-name>.cloudflareaccess.com
-    "TEAM_DOMAIN": "",
-    // Application Audience (AUD) tag from Zero Trust > Access > Applications
-    "ACCESS_AUD": ""
+    // Not secrets: the team domain and the Access application's AUD tag
+    // (Worker > Access > Application values).
+    "TEAM_DOMAIN": "https://yellow-sea-98c3.cloudflareaccess.com",
+    "ACCESS_AUD": "95c8f7f878dd4c0bded46aff14a14bd38bbe7bf18638b1646d2be609332fbccb"
   },
   "observability": { "enabled": true }
 }
