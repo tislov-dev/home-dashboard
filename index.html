@@ -368,7 +368,7 @@
 
     .left-col {
       display: grid;
-      grid-template-rows: minmax(0, 1.24fr) auto minmax(0, 0.82fr);
+      grid-template-rows: auto minmax(0, 0.82fr) minmax(0, 1.24fr);
       gap: clamp(7px, 0.95vw, 14px);
       height: 100%;
       min-height: 0;
@@ -1671,8 +1671,53 @@
   <div class="theme-toast" id="theme-toast" role="status" aria-live="polite"></div>
 
   <main class="dashboard">
-    <!-- LEFT COLUMN: FORECAST (TOP) → TIME & DATE (MIDDLE) → CURRENT WEATHER (BOTTOM) -->
+    <!-- LEFT COLUMN: TIME & DATE (TOP) → CURRENT WEATHER (MIDDLE) → FORECAST (BOTTOM) -->
     <div class="left-col">
+      <section class="card clock-card">
+        <div class="time-row">
+          <div class="time-hm" id="clock-hm">12<span class="time-colon">:</span>00</div>
+          <div class="time-side">
+            <span class="time-ampm" id="clock-ampm">AM</span>
+            <span class="time-sec" id="clock-sec">00</span>
+          </div>
+        </div>
+
+        <div class="date-block">
+          <div class="date-gregorian" id="date-gregorian">Loading date…</div>
+        </div>
+      </section>
+
+      <section class="card weather-card">
+        <div class="weather-fx" id="weather-fx" aria-hidden="true"></div>
+        <div class="weather-current">
+          <div class="weather-main">
+            <div class="weather-icon-lg" id="weather-icon"></div>
+            <div class="weather-temp-wrap">
+              <div class="weather-temp" id="weather-temp">--°</div>
+              <div class="weather-desc" id="weather-desc">Fetching forecast…</div>
+            </div>
+          </div>
+
+          <div class="weather-metrics">
+            <div class="metric metric-feels">
+              <span class="metric-label">Feels Like</span>
+              <span class="metric-value" id="metric-feels">--°</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Hi / Lo</span>
+              <span class="metric-value" id="metric-hilo">--/--</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Wind</span>
+              <span class="metric-value" id="metric-wind">--</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Hum</span>
+              <span class="metric-value" id="metric-humidity">--%</span>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="card forecast-card">
         <div class="weather-header">
           <div class="section-eyebrow" id="weather-city-label">Weather · Calgary</div>
@@ -1721,51 +1766,6 @@
         </div>
       </section>
 
-      <section class="card clock-card">
-        <div class="time-row">
-          <div class="time-hm" id="clock-hm">12<span class="time-colon">:</span>00</div>
-          <div class="time-side">
-            <span class="time-ampm" id="clock-ampm">AM</span>
-            <span class="time-sec" id="clock-sec">00</span>
-          </div>
-        </div>
-
-        <div class="date-block">
-          <div class="date-gregorian" id="date-gregorian">Loading date…</div>
-        </div>
-      </section>
-
-      <section class="card weather-card">
-        <div class="weather-fx" id="weather-fx" aria-hidden="true"></div>
-        <div class="weather-current">
-          <div class="weather-main">
-            <div class="weather-icon-lg" id="weather-icon"></div>
-            <div class="weather-temp-wrap">
-              <div class="weather-temp" id="weather-temp">--°</div>
-              <div class="weather-desc" id="weather-desc">Fetching forecast…</div>
-            </div>
-          </div>
-
-          <div class="weather-metrics">
-            <div class="metric metric-feels">
-              <span class="metric-label">Feels Like</span>
-              <span class="metric-value" id="metric-feels">--°</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Hi / Lo</span>
-              <span class="metric-value" id="metric-hilo">--/--</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Wind</span>
-              <span class="metric-value" id="metric-wind">--</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Hum</span>
-              <span class="metric-value" id="metric-humidity">--%</span>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
 
     <!-- RIGHT COLUMN: PRAYER TIMETABLE (TOP) → NEXT PRAYER BANNER (BOTTOM) -->
