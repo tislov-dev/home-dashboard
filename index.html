@@ -2507,41 +2507,86 @@
         return `${Math.round(val)}°`;
       }
 
-      function formatHour12(isoDateTime) {
-        const hh = parseInt(String(isoDateTime || "").slice(11, 13), 10);
-        if (Number.isNaN(hh)) return "--";
-        const suffix = hh >= 12 ? "PM" : "AM";
-        return `${hh % 12 || 12} ${suffix}`;
+      // Shift a real instant into the dashboard's clock (respects the Calgary UTC-6 lock).
+      function toDashboardClock(ms) {
+        const d = new Date(ms);
+        if (!settings.calgaryTzLock) return d;
+        return new Date(ms + (d.getTimezoneOffset() + CALGARY_UTC_OFFSET_MIN) * 60000);
       }
 
-      function renderWeather(data) {
+      function formatHourFromEpoch(ms) {
+        if (!Number.isFinite(ms)) return "--";
+        const h = toDashboardClock(ms).getHours();
+        return `${h % 12 || 12} ${h >= 12 ? "PM" : "AM"}`;
+      }
+
+      function formatClockTime(ms) {
+        if (!Number.isFinite(ms)) return "--";
+        const d = toDashboardClock(ms);
+        const h = d.getHours();
+        return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
+      }
+
+
+      function renderWeather(bundle) {
+        // Cache holds { om, obs }; older caches held the raw Open-Meteo response.
+        const data = bundle && bundle.om ? bundle.om : bundle;
+        const obs = bundle && bundle.om ? bundle.obs : null;
         if (!data || !data.current || !data.daily) return;
         const cur = data.current;
         const daily = data.daily;
-        const [desc, kind] = WMO_MAP[cur.weather_code] || ["Fair", "partly"];
+        const useObs = isObsFresh(obs);
+
+        let [desc, kind] = WMO_MAP[cur.weather_code] || ["Fair", "partly"];
+        let isDay = cur.is_day;
+        let temp = cur.temperature_2m;
+        let feels = cur.apparent_temperature;
+        let windKmh = cur.wind_speed_10m;
+        let humidity = cur.relative_humidity_2m;
+
+        if (useObs) {
+          // Real station reading from Environment Canada; keep model values only where a field is missing.
+          if (obs.temperature != null) temp = obs.temperature;
+          feels = obs.windChill ?? obs.humidex ?? temp;
+          if (obs.windSpeed != null) windKmh = obs.windSpeed;
+          if (obs.humidity != null) humidity = obs.humidity;
+          if (obs.condition) desc = obs.condition;
+          const eKind = ECCC_ICON_KIND(obs.iconCode);
+          if (eKind) kind = eKind;
+          if (obs.iconCode >= 30 && obs.iconCode <= 39) isDay = 0;
+        }
 
         document.getElementById("weather-city-label").textContent = `Weather · ${settings.city || "Local"}`;
-        document.getElementById("weather-icon").innerHTML = weatherSvg(kind, cur.is_day, true);
-        renderWeatherFx(kind, cur.is_day);
-        document.getElementById("weather-temp").textContent = formatTemp(cur.temperature_2m);
+        document.getElementById("weather-icon").innerHTML = weatherSvg(kind, isDay, true);
+        renderWeatherFx(kind, isDay);
+        document.getElementById("weather-temp").textContent = formatTemp(temp);
         document.getElementById("weather-desc").textContent = desc;
-        document.getElementById("metric-feels").textContent = formatTemp(cur.apparent_temperature);
+        document.getElementById("metric-feels").textContent = formatTemp(feels);
         document.getElementById("metric-hilo").textContent =
           `${formatTemp(daily.temperature_2m_max[0])}/${formatTemp(daily.temperature_2m_min[0])}`;
 
-        const windVal = settings.unit === "F"
-          ? `${Math.round(cur.wind_speed_10m * 0.621371)} mph`
-          : `${Math.round(cur.wind_speed_10m)} km/h`;
+        const windVal = windKmh == null
+          ? "--"
+          : settings.unit === "F"
+            ? `${Math.round(windKmh * 0.621371)} mph`
+            : `${Math.round(windKmh)} km/h`;
         document.getElementById("metric-wind").textContent = windVal;
-        document.getElementById("metric-humidity").textContent = `${Math.round(cur.relative_humidity_2m)}%`;
+        document.getElementById("metric-humidity").textContent =
+          humidity == null ? "--%" : `${Math.round(humidity)}%`;
+        document.getElementById("weather-updated").textContent = useObs
+          ? `Env. Canada · ${formatClockTime(obs.observedAt)}`
+          : `Model · ${formatClockTime(data.fetchedAt || Date.now())}`;
 
         // Next 6 hours forecast
         const hourlyStrip = document.getElementById("hourly-strip");
         if (hourlyStrip && data.hourly && Array.isArray(data.hourly.time)) {
           hourlyStrip.innerHTML = "";
           const hTimes = data.hourly.time;
-          // Start at the first hourly slot strictly after current.time
-          let startIdx = hTimes.findIndex((t) => t > cur.time);
+          // Convert Open-Meteo local times to real instants using the offset it reports, so the
+          // labels follow the dashboard clock even if Open-Meteo's time zone rules for Alberta lag.
+          const offsetMs = (data.utc_offset_seconds || 0) * 1000;
+          const hEpoch = hTimes.map((t) => Date.parse(`${t}:00Z`) - offsetMs);
+          let startIdx = hEpoch.findIndex((ms) => ms > Date.now());
           if (startIdx === -1) startIdx = 0;
 
           const count = Math.min(6, hTimes.length - startIdx);
@@ -2556,7 +2601,7 @@
             const item = document.createElement("div");
             item.className = "hourly-item";
             item.innerHTML = `
-              <span class="hourly-time">${formatHour12(hTimes[idx])}</span>
+              <span class="hourly-time">${formatHourFromEpoch(hEpoch[idx])}</span>
               <div class="hourly-icon">${weatherSvg(hKind, isDay)}</div>
               <span class="hourly-temp">${formatTemp(data.hourly.temperature_2m[idx])}</span>
               <span class="hourly-precip${precip >= 20 ? " likely" : ""}">${precip != null ? precip + "%" : ""}</span>
@@ -2594,37 +2639,137 @@
         }
       }
 
-      async function fetchWeather() {
-        const lat = Number(settings.lat) || DEFAULT_SETTINGS.lat;
-        const lon = Number(settings.lon) || DEFAULT_SETTINGS.lon;
+      async function fetchOpenMeteo(lat, lon) {
+        // gem_seamless = Environment Canada's GEM models (2.5 km HRDPS near Calgary), blended out to GEM global.
         const url =
           `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}` +
           `&longitude=${encodeURIComponent(lon)}` +
           `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day` +
           `&hourly=temperature_2m,weather_code,precipitation_probability,is_day` +
           `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+          `&models=gem_seamless` +
           `&timezone=auto&forecast_days=4&forecast_hours=8`;
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`Open-Meteo HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !data.current || !data.daily) throw new Error("Open-Meteo: empty response");
+        data.fetchedAt = Date.now();
+        return data;
+      }
 
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          saveJsonCache(STORAGE_KEY_WEATHER, data);
-          renderWeather(data);
-          const now = getNow();
-          const hh = now.getHours() % 12 || 12;
-          const mm = String(now.getMinutes()).padStart(2, "0");
-          const ap = now.getHours() >= 12 ? "PM" : "AM";
-          document.getElementById("weather-updated").textContent = `Updated ${hh}:${mm} ${ap}`;
-        } catch {
-          const cached = loadJsonCache(STORAGE_KEY_WEATHER);
-          if (cached) {
-            renderWeather(cached);
-            document.getElementById("weather-updated").textContent = "Cached";
-          } else {
-            document.getElementById("weather-desc").textContent = "Weather offline";
-            document.getElementById("weather-updated").textContent = "Offline";
+      // Environment Canada values come wrapped as {value: {en: x}} or {en: x}; unwrap to a plain value.
+      function ecVal(v) {
+        for (let i = 0; i < 4 && v && typeof v === "object" && !Array.isArray(v); i++) {
+          if ("value" in v) v = v.value;
+          else if ("en" in v) v = v.en;
+          else break;
+        }
+        return v;
+      }
+
+      function ecNum(v) {
+        const n = parseFloat(ecVal(v));
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function ecObservedAt(cc) {
+        const cands = [cc.timestamp, cc.dateTime, cc.observationTime, cc.date];
+        for (const c of cands) {
+          const list = Array.isArray(c) ? c : [c];
+          for (const item of list) {
+            const v = ecVal(item && item.timeStamp != null ? item.timeStamp : item);
+            if (typeof v !== "string") continue;
+            let ms = Date.parse(v);
+            if (Number.isNaN(ms) && /^\d{14}$/.test(v)) {
+              ms = Date.UTC(+v.slice(0, 4), +v.slice(4, 6) - 1, +v.slice(6, 8), +v.slice(8, 10), +v.slice(10, 12));
+            }
+            if (!Number.isNaN(ms)) return ms;
           }
+        }
+        return null;
+      }
+
+      async function fetchEcccObs(lat, lon) {
+        // Official current conditions (real station reading) from Environment and Climate Change Canada.
+        // Search a small box first (each city record is ~35 KB), widening only if nothing is nearby.
+        let feats = [];
+        for (const [dLon, dLat] of [[0.2, 0.12], [0.8, 0.5]]) {
+          const bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map((n) => n.toFixed(4)).join(",");
+          const url = `https://api.weather.gc.ca/collections/citypageweather-realtime/items?f=json&lang=en&bbox=${bbox}&limit=20`;
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error(`ECCC HTTP ${res.status}`);
+          const json = await res.json();
+          feats = (json.features || []).filter((f) => f && f.properties && f.properties.currentConditions);
+          if (feats.length) break;
+        }
+        if (!feats.length) throw new Error("ECCC: no city found near location");
+        const dist = (f) => {
+          const c = f.geometry && f.geometry.coordinates;
+          return c ? (c[0] - lon) ** 2 + (c[1] - lat) ** 2 : Infinity;
+        };
+        feats.sort((a, b) => dist(a) - dist(b));
+        const cc = feats[0].properties.currentConditions;
+        const wind = cc.wind || {};
+        const obs = {
+          temperature: ecNum(cc.temperature),
+          windChill: ecNum(cc.windChill),
+          humidex: ecNum(cc.humidex),
+          humidity: ecNum(cc.relativeHumidity),
+          windSpeed: ecNum(wind.speed),
+          condition: typeof ecVal(cc.condition) === "string" ? ecVal(cc.condition).trim() : "",
+          iconCode: ecNum(cc.iconCode),
+          station: ecVal(cc.station) || "",
+          observedAt: ecObservedAt(cc),
+        };
+        if (obs.temperature == null) throw new Error("ECCC: no temperature in current conditions");
+        if (obs.windSpeed == null && /calm/i.test(String(ecVal(wind.speed)))) obs.windSpeed = 0;
+        return obs;
+      }
+
+      function isObsFresh(obs) {
+        // Station readings are hourly; ignore anything older than 2.5 hours and fall back to the model.
+        return !!(obs && obs.temperature != null && obs.observedAt && Date.now() - obs.observedAt < 150 * 60000);
+      }
+
+      // Environment Canada icon codes -> dashboard icon kinds.
+      function ECCC_ICON_KIND(code) {
+        if (code == null) return null;
+        const c = code >= 30 && code <= 39 ? code - 30 : code;
+        if (c === 0) return "clear";
+        if (c === 1 || c === 2 || c === 4 || c === 5) return "partly";
+        if (c === 3 || c === 10 || c === 22) return "cloudy";
+        if (c === 6 || c === 11 || c === 12 || c === 13 || c === 28) return "rain";
+        if (c === 7 || c === 14 || c === 15 || c === 27) return "sleet";
+        if (c === 8 || c === 16 || c === 17 || c === 18 || c === 25 || c === 26 || c === 40) return "snow";
+        if (c === 9 || c === 19 || c === 39 || c === 41 || c === 42 || c === 46 || c === 47 || c === 48) return "storm";
+        if (c === 23 || c === 24 || c === 44 || c === 45) return "fog";
+        if (c === 43) return "cloudy";
+        return null;
+      }
+
+      async function fetchWeather() {
+        const lat = Number(settings.lat) || DEFAULT_SETTINGS.lat;
+        const lon = Number(settings.lon) || DEFAULT_SETTINGS.lon;
+        const cached = loadJsonCache(STORAGE_KEY_WEATHER);
+        const cachedBundle = cached ? (cached.om ? cached : { om: cached, obs: null }) : null;
+
+        const [omRes, obsRes] = await Promise.allSettled([fetchOpenMeteo(lat, lon), fetchEcccObs(lat, lon)]);
+        if (obsRes.status === "rejected") console.warn("[weather] Environment Canada:", obsRes.reason);
+        if (omRes.status === "rejected") console.warn("[weather] Open-Meteo:", omRes.reason);
+
+        const om = omRes.status === "fulfilled" ? omRes.value : cachedBundle && cachedBundle.om;
+        const obs = obsRes.status === "fulfilled" ? obsRes.value : cachedBundle && cachedBundle.obs;
+
+        if (!om) {
+          document.getElementById("weather-desc").textContent = "Weather offline";
+          document.getElementById("weather-updated").textContent = "Offline";
+          return;
+        }
+        const bundle = { om, obs: obs || null };
+        if (omRes.status === "fulfilled" || obsRes.status === "fulfilled") saveJsonCache(STORAGE_KEY_WEATHER, bundle);
+        renderWeather(bundle);
+        if (omRes.status === "rejected" && obsRes.status === "rejected") {
+          document.getElementById("weather-updated").textContent = "Cached";
         }
       }
 
