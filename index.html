@@ -452,8 +452,8 @@
       gap: clamp(6px, 1vh, 10px);
     }
     .clock-card .icon-btn {
-      width: clamp(36px, 3.6vw, 48px);
-      height: clamp(36px, 3.6vw, 48px);
+      width: clamp(34px, 3.2vw, 44px);
+      height: clamp(34px, 3.2vw, 44px);
       border-radius: 10px;
     }
     .clock-card .icon-btn svg {
@@ -518,12 +518,16 @@
     }
 
     .date-gregorian {
-      font-size: max(24px, min(3.15vw, 5.5vh));
+      font-size: max(26px, min(3.9vw, 6.6vh));
       font-weight: 800;
       color: var(--text-strong);
       letter-spacing: -0.025em;
       line-height: 1.04;
       white-space: nowrap;
+    }
+    .date-gregorian .date-day,
+    .date-gregorian .date-line {
+      display: block;
     }
 
     /* ── BOTTOM-LEFT CURRENT WEATHER CARD & AMBIENT ANIMATIONS ───── */
@@ -1139,9 +1143,9 @@
       border-radius: var(--radius-sm);
       padding: clamp(8px, 1.25vh, 15px) clamp(14px, 1.6vw, 22px);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: clamp(2px, 0.6vh, 8px);
       flex-shrink: 0;
       color: var(--banner-fg);
       transition: border-color 0.3s, background 0.3s;
@@ -1191,21 +1195,36 @@
     }
 
     .next-right {
-      text-align: right;
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 2px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .next-countdown {
-      font-size: max(36px, min(5.3vw, 9.2vh));
-      font-weight: 900;
-      line-height: 0.92;
+      /* Same size as the main clock digits */
+      font-size: max(66px, min(12.2vw, 22.8vh));
+      font-weight: 800;
+      line-height: 0.84;
       color: var(--banner-fg);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.035em;
       white-space: nowrap;
+    }
+
+    .next-countdown .cd-unit {
+      font-size: 0.42em;
+      font-weight: 800;
+      margin-left: 0.04em;
+      letter-spacing: 0;
+    }
+
+    /* "until adhan" sits in the banner's top-right corner, leaving the row free for the big countdown */
+    .next-prayer-banner { position: relative; }
+    .next-prayer-banner .next-countdown-sub {
+      position: absolute;
+      top: clamp(8px, 1.25vh, 15px);
+      right: clamp(14px, 1.6vw, 22px);
     }
 
     .next-countdown-sub {
@@ -1287,7 +1306,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: max(19px, min(2.7vw, 4.7vh));
+      font-size: max(16px, min(2.15vw, 3.75vh));
       font-weight: 800;
       color: var(--text-primary);
       white-space: nowrap;
@@ -1313,7 +1332,7 @@
 
     .prayer-adhan {
       text-align: right;
-      font-size: max(24px, min(3.7vw, 6.4vh));
+      font-size: max(19px, min(2.95vw, 5.1vh));
       font-weight: 700;
       color: var(--text-strong);
       white-space: nowrap;
@@ -1335,7 +1354,7 @@
 
     .prayer-iqamah {
       text-align: right;
-      font-size: max(28px, min(4.35vw, 7.6vh));
+      font-size: max(22px, min(3.45vw, 6vh));
       font-weight: 900;
       color: var(--text-primary);
       white-space: nowrap;
@@ -2066,12 +2085,16 @@
         const dateKey = toIsoDate(now);
         if (dateKey !== lastRenderedDateKey) {
           lastRenderedDateKey = dateKey;
-          document.getElementById("date-gregorian").textContent = now.toLocaleDateString("en-US", {
-            weekday: "long",
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-          });
+          // Day name on its own line so both lines can be large without running into the buttons
+          const dateEl = document.getElementById("date-gregorian");
+          dateEl.innerHTML = "";
+          const dayLine = document.createElement("span");
+          dayLine.className = "date-day";
+          dayLine.textContent = now.toLocaleDateString("en-US", { weekday: "long" });
+          const dateLine = document.createElement("span");
+          dateLine.className = "date-line";
+          dateLine.textContent = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+          dateEl.append(dayLine, dateLine);
           document.getElementById("label-zuhr").textContent = now.getDay() === 5 ? "Jumu‘ah" : "Dhuhr";
         }
 
@@ -2123,9 +2146,10 @@
         const hrs = Math.floor(totalSec / 3600);
         const mins = Math.floor((totalSec % 3600) / 60);
         const secs = totalSec % 60;
-        if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, "0")}m`;
-        if (mins > 0) return `${mins}m ${String(secs).padStart(2, "0")}s`;
-        return `${secs}s`;
+        const u = (t) => `<span class="cd-unit">${t}</span>`;
+        if (hrs > 0) return `${hrs}${u("h")} ${String(mins).padStart(2, "0")}${u("m")}`;
+        if (mins > 0) return `${mins}${u("m")} ${String(secs).padStart(2, "0")}${u("s")}`;
+        return `${secs}${u("s")}`;
       }
 
       function setIqamahStatus(state, text) {
@@ -2359,7 +2383,7 @@
           document.getElementById("next-sub").textContent = nextInfo.isTomorrow
             ? `Adhan ${nextInfo.adhanStr} · Iqamah ${nextInfo.iqStr}`
             : "";
-          document.getElementById("next-countdown").textContent = formatCountdown(diff);
+          document.getElementById("next-countdown").innerHTML = formatCountdown(diff);
           document.getElementById("next-countdown-sub").textContent = "until adhan";
         }
       }
