@@ -518,7 +518,7 @@
     }
 
     .date-gregorian {
-      font-size: max(26px, min(3.9vw, 6.6vh));
+      font-size: max(30px, min(4.7vw, 7.9vh));
       font-weight: 800;
       color: var(--text-strong);
       letter-spacing: -0.025em;
@@ -810,12 +810,13 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
       align-items: center;
       gap: clamp(10px, 1.3vw, 18px);
     }
 
     .weather-main {
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: clamp(6px, 0.9vw, 14px);
@@ -828,13 +829,16 @@
     }
 
     .weather-temp-wrap {
+      min-width: 0;
+      flex: 1;
       display: flex;
       flex-direction: column;
       gap: clamp(2px, 0.35vh, 5px);
     }
 
     .weather-temp {
-      font-size: max(52px, min(8vw, 14.5vh));
+      font-size: max(58px, min(9.2vw, 16.5vh));
+      white-space: nowrap;
       font-weight: 800;
       line-height: 0.9;
       letter-spacing: -0.045em;
@@ -850,7 +854,7 @@
 
     .weather-metrics {
       display: grid;
-      grid-template-columns: 0.94fr 1.2fr;
+      grid-template-columns: 1.15fr 1fr;
       grid-template-rows: repeat(3, minmax(0, 1fr));
       gap: clamp(4px, 0.6vh, 8px) clamp(6px, 0.7vw, 10px);
       height: 100%;
@@ -906,7 +910,8 @@
     }
 
     .metric.metric-feels .metric-value {
-      font-size: max(38px, min(4.8vw, 8.8vh));
+      font-size: max(42px, min(5.8vw, 10.2vh));
+      white-space: nowrap;
       font-weight: 900;
       color: var(--accent);
       letter-spacing: -0.04em;
@@ -2545,6 +2550,38 @@
            <div class="fx-cloud-band" style="top:46%;width:38%;height:28px;--dur:29s;--delay:-22s"></div>`;
       }
 
+      // Shrink a big number (e.g. -31°) just enough to fit its box instead of spilling over.
+      function fitText(el) {
+        if (!el) return;
+        el.style.fontSize = "";
+        const box = el.parentElement;
+        if (!box) return;
+        const cs = getComputedStyle(box);
+        const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        let size = parseFloat(getComputedStyle(el).fontSize);
+        for (let i = 0; i < 30 && el.scrollWidth > avail && size > 18; i++) {
+          size *= 0.95;
+          el.style.fontSize = `${size}px`;
+        }
+      }
+
+      function fitWeatherNumbers() {
+        fitText(document.getElementById("weather-temp"));
+        fitText(document.getElementById("metric-feels"));
+        // Small tiles (Hi/Lo, wind, humidity): shrink the value if label + value overflow the tile.
+        document.querySelectorAll(".weather-metrics .metric:not(.metric-feels)").forEach((tile) => {
+          const val = tile.querySelector(".metric-value");
+          if (!val) return;
+          val.style.fontSize = "";
+          let size = parseFloat(getComputedStyle(val).fontSize);
+          for (let i = 0; i < 30 && tile.scrollWidth > tile.clientWidth && size > 12; i++) {
+            size *= 0.94;
+            val.style.fontSize = `${size}px`;
+          }
+        });
+      }
+      window.addEventListener("resize", fitWeatherNumbers);
+
       function formatTemp(celsius) {
         if (celsius == null || Number.isNaN(celsius)) return "--°";
         const val = settings.unit === "F" ? (celsius * 9) / 5 + 32 : celsius;
@@ -2606,6 +2643,7 @@
         document.getElementById("weather-temp").textContent = formatTemp(temp);
         document.getElementById("weather-desc").textContent = desc;
         document.getElementById("metric-feels").textContent = formatTemp(feels);
+        requestAnimationFrame(fitWeatherNumbers);
         document.getElementById("metric-hilo").textContent =
           `${formatTemp(daily.temperature_2m_max[0])}/${formatTemp(daily.temperature_2m_min[0])}`;
 
@@ -2807,6 +2845,7 @@
         if (!om) {
           document.getElementById("weather-desc").textContent = "Weather offline";
           document.getElementById("weather-updated").textContent = "Offline";
+          requestAnimationFrame(fitWeatherNumbers);
           return;
         }
         const bundle = { om, obs: obs || null };
